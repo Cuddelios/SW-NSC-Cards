@@ -252,6 +252,49 @@
       }
     },
     {
+      "name": "Demon Cards",
+      "template": "npc_template_demon.svg",
+      "backcard": "npc_card_back_sprades_wc.svg",
+      "titlecard": "title_enemies_wc.svg",
+      "data": "npc_settings_demon.csv",
+      "output": "demon_enemy_cards",
+      "fields": {
+        "size": {
+          "type": "selection"
+        },
+        "skills_dices": {
+          "type": "skillDice",
+          "source": "skills_text",
+          "defaultValue": "",
+          "lineHeightFrom": "skills_text"
+        },
+        "skills_text": {
+          "type": "skillLabels",
+          "defaultValue": ""
+        },
+        "description": {
+          "type": "text",
+          "wrapLength": 29,
+          "offsetAfter": [
+            "skills_text",
+            "edges"
+          ],
+          "offsetY": 0.5
+        },
+        "edges": {
+          "type": "list",
+          "offsetAfter": [
+            "skills_text"
+          ]
+        },
+        "consumption": {
+          "aliases": [
+            "consumtion"
+          ]
+        }
+      }
+    },
+    {
       "name": "Encounter Cards",
       "template": "npc_template_enemy.svg",
       "backcard": "npc_card_back_hearts.svg",
