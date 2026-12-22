@@ -11,4 +11,5 @@ public sealed class PdfLayoutOptions
     public bool RotateCardsClockwise { get; set; }
     public double? PageWidthPt { get; set; }
     public double? PageHeightPt { get; set; }
+    public int? MaxColumnsPerPage { get; set; }
 }

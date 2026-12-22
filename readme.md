@@ -4,7 +4,7 @@ Es wird das Savage World Regelwerk (20210421) verwendet.
 ## GnM-Charakterkarten (24 Karten)
 
 Mit `dotnet run --project nsc-cards-gen` die Konfiguration **GnM Charaktere (24 Karten)**
-auswählen (derzeit Nummer 7). Sie verarbeitet alle 24 Datensätze aus
+nach Wahl von **DIN A4 Druck** auswählen (Nummer 7). Sie verarbeitet alle 24 Datensätze aus
 `data/GnM_Charaktere.csv` mit `Charakter_Vorlage_vorne.svg` und
 `Charakter_Vorlage_rueck.svg`. Relative Bildpfade beziehen sich auf den CSV-Ordner;
 die Porträts werden in die Ausgabe eingebettet.
@@ -14,7 +14,7 @@ die Porträts werden in die Ausgabe eingebettet.
   gedreht; Schriftgrößen und Proportionen bleiben erhalten.
 - `output/GnM_Charaktere.h_mirror.pdf` und `.v_mirror.pdf`: je 12 A4-Querformatseiten
   mit vier Karten pro Seite und passend angeordneten Rückseiten für Duplexdruck.
-- Die optionale MeinSpiel-Ausgabe enthält je 24 Vorder- bzw. Rückseiten ohne Titelkarte.
+- Im Bestelldruck werden die 24 Charakterkarten in einem 33er-Set mit 9 Leerkarten ausgegeben.
 
 `expectedCardCount: 24` prüft die Anzahl auch ohne MeinSpiel-Export.
 `singleCardPages: true` aktiviert zusätzlich das PDF mit einzelnen Kartenseiten.
@@ -93,79 +93,30 @@ dotnet run --project tests/GeneratorChecks.csproj
 
 ## Interaktive Auswahl
 
-### Mehrere Kartensätze in einer Ausgabe
+Beim Start stehen zwei Druckarten zur Auswahl:
 
-Eine Konfiguration kann statt einzelner CSV-/Vorlagenangaben eine Liste `cardSets`
-enthalten. Alle Sätze werden in Listenreihenfolge in gemeinsame PDFs geschrieben.
-Jeder Satz hat eigene `data`, `template`, `backcard`, optional `titlecard`,
-`countField` und `fields`. Die mitgelieferte Konfiguration definiert Feldregeln pro Satz.
-Für bestehende Konfigurationen bleiben gemeinsame Regeln und Regeln auf Ausgabeebene
-als Vorgaben unterstützt; die Regel im Kartensatz ersetzt eine gleichnamige Vorgabe vollständig.
-`output` und `meinspielCardCount` stehen auf der äußeren Konfiguration.
-Verschachtelte `cardSets` sind nicht erlaubt.
+1. **DIN A4 Druck**: Eine Konfiguration auswählen. Der Generator erstellt beide A4-Duplexvarianten und optional CMYK-PDFs. Bei `singleCardPages: true` entsteht zusätzlich das Einzelkarten-PDF.
+2. **Meine Spielkarten Druck (meinspiel.de)**: Alle Konfigurationen werden geladen, nach SVG-Dokumentgröße gruppiert und automatisch auf Bestellsets mit 110, 56 oder 33 Karten verteilt. Die Verteilung minimiert zuerst die Anzahl der Bestellsets und danach die freien Kartenplätze. Freie Plätze am Ende der Ausgabe werden mit doppelseitigen Aktionskarten gefüllt.
 
-```json
-{
-  "name": "Loot und Barrieren kombiniert",
-  "output": "loot_barrier_cards",
-  "meinspielCardCount": 110,
-  "cardSets": [
-    {
-      "name": "Loot",
-      "data": "loot_settings.csv",
-      "template": "loot_template.svg",
-      "backcard": "npc_card_back_diamonds.svg",
-      "titlecard": "title_loot.svg",
-      "fields": {
-        "name_short": { "type": "text", "wrapLength": 16 },
-        "description": { "type": "text", "wrapLength": 29, "offsetY": 0.5 }
-      }
-    },
-    {
-      "name": "Barrieren",
-      "data": "barrier_settings.csv",
-      "template": "barriers_template.svg",
-      "backcard": "npc_card_back_clubs.svg",
-      "titlecard": "title_barriers.svg",
-      "fields": {
-        "name_short": { "type": "text", "wrapLength": 16 },
-        "fail_text": { "type": "text", "wrapLength": 20 }
-      }
-    }
-  ]
-}
-```
+Die Sonderkonfiguration **Aktionskarten (Leerkarten)** verwendet `templates/action_template.svg`.
+`fillerGroups` legt die Reihenfolge der SVG-Gruppen anhand ihrer `data-field`-Attribute fest. Gruppen ohne `data-field` werden über ihre `id` gefunden. Je zwei aufeinanderfolgende Gruppen
+bilden Vorder- und Rückseite. Nach dem letzten Paar beginnt die Folge erneut. Die Aktionskarten
+werden ausschließlich für freie Bestellplätze verwendet und zählen bei der Berechnung der Bestellsets
+nicht mit. Die Leerkarten-Konfiguration wird anhand der SVG-Dokumentgröße ausgewählt.
+Für die großen Karten (126 × 76 mm) gibt es die separate Vorlage `templates/Card_Blank_Large.svg`
+mit zunächst weißen Vorder- und Rückseiten. Weitere Motive können dort ergänzt und über
+`fillerGroups` konfiguriert werden. Beide Leerkarten-Konfigurationen lassen sich für einen
+separaten DIN-A4-Duplexdruck im Auswahlmenü wählen.
+Die Aktionskarten werden über `a4RepeatRows: 2` auf einem A4-Bogen in zwei Reihen mit
+je drei Karten gedruckt. Diese Wiederholung gilt nur für den A4-Druck.
 
-Dieses Beispiel ist bereits in der Auswahl enthalten: 54 Loot-Karten plus
-54 Barrieren plus zwei Titelkarten ergeben genau 110 Karten im MeinSpiel-Export.
-Die Vorderseiten stehen gemeinsam in `output/loot_barrier_cards.meinspiel-front.pdf`,
-die zugehörigen Rückseiten in `output/loot_barrier_cards.meinspiel-back.pdf`.
-Auch die beiden A4-Duplexvarianten enthalten die zusammengefassten Sätze.
+Jedes Bestellset enthält ein Vorderseiten- und ein Rückseiten-PDF mit identischer Seitenzahl und Reihenfolge. Die Dateinamen enthalten die Dokumentgröße in Millimetern, die Setnummer und die Bestellgröße. Jeder Lauf erhält einen eigenen Unterordner `output/meinspiel_<Zeitstempel>`. Die CMYK-Konvertierung wird für jedes PDF versucht.
 
-Bei kombinierten MeinSpiel-Exporten ist die positive ganze Zahl
-`meinspielCardCount` erforderlich. Sie zählt CSV-Kopien gemäß `countField`
-(Standard `count`) **einschließlich einer Titelkarte pro Satz mit `titlecard`**.
-Eine Rückseite zählt nicht als zusätzliche Karte. Titelkarten stehen unmittelbar
-vor ihrem Satz und sind wie bisher nur im MeinSpiel-Export enthalten.
-Ein `count` von 0 überspringt die betreffende Datenkarte; die Titelkarte bleibt enthalten.
+Die Kartenzahl ergibt sich aus den CSV-Kopien gemäß `countField` (Standard `count`) einschließlich einer Titelkarte pro Satz mit `titlecard`. Titelkarten stehen unmittelbar vor ihrem Satz und sind im Bestelldruck enthalten. Ein `count` von 0 überspringt die betreffende Datenkarte. Die Konfigurationsreihenfolge bleibt innerhalb einer Kartengröße erhalten.
 
-Bei Abweichungen bricht das Programm mit Exitcode 1 sowie Soll-/Istzahl und
-Aufschlüsselung je Satz ab. Alle ausgewählten Konfigurationen werden vor dem
-ersten Schreiben geprüft; vorhandene PDFs bleiben bei einem Zählfehler unberührt.
-Bei reiner A4-Ausgabe wird die Gleichheit mit der MeinSpiel-Sollzahl nicht verlangt.
-Bestehende Einzelkonfigurationen funktionieren weiterhin; auch dort kann
-`meinspielCardCount` optional gesetzt werden.
+Eine Konfiguration kann weiterhin mehrere Kartensätze über `cardSets` definieren. Jeder Satz hat eigene `data`, `template`, `backcard`, optional `titlecard`, `countField` und `fields`. Alle Vorlagen eines solchen Eintrags müssen dieselbe Größe haben. Verschachtelte `cardSets` sind nicht erlaubt.
 
-Ohne Parameter fragt der Generator die Karten-Konfiguration aus `data/card_configuration.json` ab. Neben einzelnen Einträgen kann mit `A` auch **Alle Konfigurationen** gewählt werden; jede wird dann einmal vollständig erzeugt.
-
-Der Name der PDF-Ausgabe orientiert sich immer am Namen der gewaehlten CSV-Datei:
-
-- Daten: `data/GnM Gegner - npc_template.csv`
-- Standard-Ausgabe: `output/GnM Gegner - npc_template.pdf`
-- MeinSpiel Front-PDF: `output/GnM Gegner - npc_template.meinspiel-front.pdf`
-- MeinSpiel Back-PDF: `output/GnM Gegner - npc_template.meinspiel-back.pdf`
-
-Eine vollständige Beispiel-CSV für das Character-Template liegt unter `data/char_template_example.csv`.
+`meinspielCardCount` ist eine optionale Sollzahl für die tatsächlichen Karten einer Konfiguration einschließlich der Titelkarten, vor dem Auffüllen. `expectedCardCount` prüft die Anzahl der Datenkarten in beiden Druckarten. Alle Konfigurationen für den Bestelldruck werden vor dem ersten Schreiben geprüft.
 
 ## Beispiel-Daten als Tabelle
 
@@ -189,13 +140,9 @@ Optional koennen CSV, Vorderseiten-Template und Rueckseiten-Template als Paramet
 dotnet run --project nsc-cards-gen -- data/char_template_example.csv templates/char_template.svg templates/npc_card_back_clubs.svg
 ```
 
-Zusaetzlich zur normalen A4-Ausgabe erzeugt der Generator automatisch MeinSpiel-kompatible Fronten- und Rueckseiten-PDFs. In der normalen A4-Ausgabe wechseln sich Vorderseiten- und Rueckseiten-Seiten ab.
+Bei Übergabe eigener Pfade wird die angegebene Konfiguration für die gewählte Druckart verarbeitet. In der A4-Ausgabe wechseln sich Vorderseiten- und Rückseiten-Seiten ab.
 
-- Standard-Ausgabe: `output/<datenname>.pdf`
-- MeinSpiel Front-PDF: `output/<datenname>.meinspiel-front.pdf`
-- MeinSpiel Back-PDF: `output/<datenname>.meinspiel-back.pdf`
-
-Das MeinSpiel-PDF ist für Spielkarten im Format `59 x 91 mm` aufbereitet und folgt der Dokumentgröße `65 x 97 mm` mit 3 mm Beschnitt, also:
+Die Bestell-PDFs übernehmen die jeweilige SVG-Dokumentgröße. Bei den Spielkarten im Format `59 x 91 mm` beträgt diese einschließlich 3 mm Beschnitt `65 x 97 mm`:
 
 - 1 Karte pro PDF-Seite
 - Seitengröße `65 x 97 mm`
@@ -207,7 +154,7 @@ Hinweis: Für den Upload bei MeinSpiel werden in der Regel zwei Dateien benötig
 - ein PDF mit allen Vorderseiten
 - ein PDF mit allen Rückseiten
 
-Die Rueckseiten kommen aus `templates/npc_card_back_*.svg`. Pro Deck wird beim Start genau eine Rueckseiten-Vorlage ausgewaehlt und fuer alle Karten verwendet.
+Die Rueckseiten kommen aus `templates/npc_card_back_*.svg`. Die Rückseiten-Vorlage wird für jeden Kartensatz in der Konfiguration festgelegt.
 
 Beim Duplexdruck der normalen A4-Ausgabe im Querformat sollte der Drucker ueber die kurze Kante wenden. Die Rueckseiten-Seiten sind dafuer horizontal gespiegelt angeordnet.
 

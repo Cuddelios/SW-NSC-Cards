@@ -16,11 +16,12 @@ internal class Program
 
     private static void Run(string[] args)
     {
+        bool createMeinspielOutput = SelectPrintMode();
         List<CardConfiguration> selectedConfigurations;
 
         if (args.Length == 0)
         {
-            selectedConfigurations = SelectCardConfigurations(Path.Combine("data", "card_configuration.json"));
+            selectedConfigurations = SelectCardConfigurations(Path.Combine("data", "card_configuration.json"), createMeinspielOutput);
         }
         else
         {
@@ -71,31 +72,37 @@ internal class Program
                     }
                     break;
                 }
+                if (createMeinspielOutput)
+                {
+                    foreach (var filler in defaults?.Configurations?.Where(configuration => configuration.FillerGroups != null) ?? [])
+                    {
+                        filler.Template = Path.Combine("templates", filler.Template);
+                        selectedConfigurations.Add(filler);
+                    }
+                }
             }
         }
 
-        var createCmykPdfs = SelectContinue("Sollen die PDF-Dateien als cmyk erzeugt werden?");
-        var createMeinspielOutput = SelectContinue("Moechten Sie die MeinSpiel-Ausgabe erzeugen?");
-
+        var createCmykPdfs = createMeinspielOutput || SelectContinue("Sollen die PDF-Dateien als cmyk erzeugt werden?");
         var batches = selectedConfigurations.Select(configuration => CardBatch.Prepare(configuration, args.Length == 0, createMeinspielOutput)).ToList();
-        foreach (CardConfiguration selectedConfiguration in selectedConfigurations)
+        if (createMeinspielOutput)
         {
-            Console.WriteLine();
-            Console.WriteLine($"Ausfuehrung der Karten-Konfiguration: {selectedConfiguration.Name}");
-            GenerateCards(selectedConfiguration, batches[selectedConfigurations.IndexOf(selectedConfiguration)], createCmykPdfs, createMeinspielOutput);
+            GenerateMeinspielOrders(batches);
+            return;
         }
+        Console.WriteLine($"Ausfuehrung der Karten-Konfiguration: {selectedConfigurations[0].Name}");
+        GenerateCards(selectedConfigurations[0], batches[0], createCmykPdfs);
 
         static void GenerateCards(
             CardConfiguration selectedConfiguration,
             CardBatch batch,
-            bool createCmykPdfs,
-            bool createMeinspielOutput)
+            bool createCmykPdfs)
         {
             string outputPdfHorizontalPath = BuildOutputPath(selectedConfiguration.Output, horizontalMirror: true);
             string outputPdfVerticalPath = BuildOutputPath(selectedConfiguration.Output, horizontalMirror: false);
             string outputPathBase = BuildOutputPath(selectedConfiguration.Output);
             var cards = batch.Cards;
-            if (cards.Count == 0 && (!createMeinspielOutput || batch.MeinspielCards.Count == 0))
+            if (cards.Count == 0)
             {
                 Console.WriteLine("Die Konfiguration enthält keine Karten.");
                 return;
@@ -110,6 +117,15 @@ internal class Program
                 CardHeightPt = batch.CardSizePt.Height,
                 RenderDpi = 300
             };
+
+            var a4Cards = cards;
+            if (selectedConfiguration.A4RepeatRows is int repeatRows)
+            {
+                if (repeatRows <= 0)
+                    throw new InvalidOperationException("a4RepeatRows muss positiv sein.");
+                layoutOptions.MaxColumnsPerPage = cards.Count;
+                a4Cards = Enumerable.Range(0, repeatRows).SelectMany(_ => cards).ToList();
+            }
 
             var pdfWriter = new PdfLayoutWriter();
             if (selectedConfiguration.SingleCardPages)
@@ -129,7 +145,7 @@ internal class Program
             }
             pdfWriter.WriteCardsWithInterleavedBacks(
                 outputPdfHorizontalPath,
-                cards,
+                a4Cards,
                 batch.RenderFront,
                 batch.RenderBack,
                 layoutOptions,
@@ -137,7 +153,7 @@ internal class Program
 
             pdfWriter.WriteCardsWithInterleavedBacks(
                 outputPdfVerticalPath,
-                cards,
+                a4Cards,
                 batch.RenderFront,
                 batch.RenderBack,
                 layoutOptions,
@@ -152,36 +168,64 @@ internal class Program
                 ConvertPdfToCmykIfPossible(outputPdfVerticalPath);
             }
 
-            if (!createMeinspielOutput)
+        }
+
+        static void GenerateMeinspielOrders(List<CardBatch> batches)
+        {
+            var fillers = batches.Where(batch => batch.IsFiller).ToList();
+            foreach (var filler in fillers)
+                if (fillers.Count(filler.HasSameSize) > 1)
+                    throw new InvalidOperationException("Pro Kartenformat darf es nur eine Leerkarten-Konfiguration geben.");
+            var pdfWriter = new PdfLayoutWriter();
+            string directory = Path.Combine("output", "meinspiel_" + DateTime.Now.ToString("yyyyMMdd_HHmmss_fff"));
+            Console.WriteLine($"Bestellausgabe: {Path.GetFullPath(directory)}");
+            foreach (var batch in CardBatch.GroupBySize(batches))
             {
-                return;
+                var filler = fillers.SingleOrDefault(batch.HasSameSize);
+                var size = batch.CardSizePt;
+                string format = FormattableString.Invariant($"{size.Width * 25.4 / 72:0.###}x{size.Height * 25.4 / 72:0.###}mm");
+                var orders = MeinspielOrderPlanner.Plan(batch.MeinspielCards.Count);
+                Console.WriteLine($"{format}: {batch.MeinspielCards.Count} Karten, Bestellsets: {string.Join(" + ", orders)}, Leerkarten: {orders.Sum() - batch.MeinspielCards.Count}");
+                var options = new PdfLayoutOptions
+                {
+                    MarginPt = 0, GapXPt = 0, GapYPt = 0,
+                    CardWidthPt = size.Width, CardHeightPt = size.Height,
+                    PageWidthPt = size.Width, PageHeightPt = size.Height,
+                    RenderDpi = 300
+                };
+                int offset = 0;
+                for (int i = 0; i < orders.Count; i++)
+                {
+                    int capacity = orders[i];
+                    var cards = batch.MeinspielCards.Skip(offset).Take(capacity).ToList();
+                    offset += cards.Count;
+                    batch.PadWithBlankCards(cards, capacity, filler);
+                    string output = Path.Combine(directory, $"meinspiel_{format}_set_{i + 1:00}_{capacity}.pdf");
+                    string front = BuildMeinspielFrontOutputPath(output);
+                    string back = BuildMeinspielBackOutputPath(output);
+                    pdfWriter.WriteCards(front, cards, batch.RenderFront, options);
+                    pdfWriter.WriteCards(back, cards, batch.RenderBack, options);
+                    ConvertPdfToCmykIfPossible(front);
+                    ConvertPdfToCmykIfPossible(back);
+                }
             }
+        }
 
-            var meinspielFrontOutputPath = BuildMeinspielFrontOutputPath(outputPathBase);
-            var meinspielBackOutputPath = BuildMeinspielBackOutputPath(outputPathBase);
-
-            var meinspielLayoutOptions = new PdfLayoutOptions
+        static bool SelectPrintMode()
+        {
+            Console.WriteLine("Druckart auswaehlen:");
+            Console.WriteLine("  1. DIN A4 Druck");
+            Console.WriteLine("  2. Meine Spielkarten Druck (meinspiel.de)");
+            while (true)
             {
-                MarginPt = 0,
-                GapXPt = 0,
-                GapYPt = 0,
-                CardWidthPt = batch.CardSizePt.Width,
-                CardHeightPt = batch.CardSizePt.Height,
-                RenderDpi = 300,
-                PageWidthPt = batch.CardSizePt.Width,
-                PageHeightPt = batch.CardSizePt.Height
-            };
-
-            var meinspielCards = batch.MeinspielCards;
-            pdfWriter.WriteCards(meinspielFrontOutputPath, meinspielCards, batch.RenderFront, meinspielLayoutOptions);
-            pdfWriter.WriteCards(meinspielBackOutputPath, meinspielCards, batch.RenderBack, meinspielLayoutOptions);
-
-            Console.WriteLine($"MeinSpiel Front-PDF erzeugt: {Path.GetFullPath(meinspielFrontOutputPath)}");
-            Console.WriteLine($"MeinSpiel Back-PDF erzeugt: {Path.GetFullPath(meinspielBackOutputPath)}");
-
-            ConvertPdfToCmykIfPossible(meinspielFrontOutputPath);
-            ConvertPdfToCmykIfPossible(meinspielBackOutputPath);
-
+                Console.Write("Bitte 1 oder 2 eingeben: ");
+                switch (Console.ReadLine())
+                {
+                    case "1": return false;
+                    case "2": return true;
+                    case null: throw new InvalidOperationException("Keine Druckart ausgewaehlt.");
+                }
+            }
         }
 
         static double MmToPt(double millimeters) => millimeters * 72.0 / 25.4;
@@ -193,6 +237,7 @@ internal class Program
             {
                 Console.Write("Bitte wählen (y/j/n): ");
                 string? input = Console.ReadLine();
+                if (input == null) throw new InvalidOperationException("Keine Antwort eingegeben.");
 
                 if (string.Equals(input, "y", StringComparison.OrdinalIgnoreCase) || string.Equals(input, "j", StringComparison.OrdinalIgnoreCase))
                 {
@@ -254,7 +299,7 @@ internal class Program
             }
         }
 
-        static List<CardConfiguration> SelectCardConfigurations(string configurationPath)
+        static List<CardConfiguration> SelectCardConfigurations(string configurationPath, bool all)
         {
             string fullConfigurationPath = Path.GetFullPath(configurationPath);
             if (!File.Exists(fullConfigurationPath))
@@ -287,8 +332,10 @@ internal class Program
                 configuration.Fields = FieldConfiguration.Merge(configurationFile!.Fields, configuration.Fields);
             }
 
+            if (all)
+                return configurations.Select(configuration => ValidateCardConfiguration(configuration, fullConfigurationPath)).ToList();
+
             Console.WriteLine("Karten-Konfiguration auswaehlen:");
-            Console.WriteLine("  A. Alle Konfigurationen ausfuehren");
             for (int index = 0; index < configurations.Count; index++)
             {
                 Console.WriteLine($"  {index + 1}. {configurations[index].Name}");
@@ -302,15 +349,9 @@ internal class Program
 
             while (true)
             {
-                Console.Write("Nummer oder A fuer alle Karten-Konfigurationen: ");
+                Console.Write("Nummer fuer Karten-Konfiguration: ");
                 string? input = Console.ReadLine();
-
-                if (string.Equals(input, "a", StringComparison.OrdinalIgnoreCase))
-                {
-                    return configurations
-                        .Select(configuration => ValidateCardConfiguration(configuration, fullConfigurationPath))
-                        .ToList();
-                }
+                if (input == null) throw new InvalidOperationException("Keine Karten-Konfiguration ausgewaehlt.");
 
                 if (int.TryParse(input, out int selection)
                     && selection >= 1
@@ -319,7 +360,7 @@ internal class Program
                     return [ValidateCardConfiguration(configurations[selection - 1], fullConfigurationPath)];
                 }
 
-                Console.WriteLine($"Bitte 'A' oder eine Zahl zwischen 1 und {configurations.Count} eingeben.");
+                Console.WriteLine($"Bitte eine Zahl zwischen 1 und {configurations.Count} eingeben.");
             }
         }
 

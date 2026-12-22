@@ -23,11 +23,13 @@ public sealed partial class SvgCardRenderer
     private readonly XElement svgRootTemplate;
     private readonly string? templateGroupId;
     private readonly string? templateViewBox;
+    private readonly bool centerContent;
 
     public SvgCardRenderer(
         string svgTemplatePath,
         string? templateGroupId = null,
-        string? templateViewBox = null, IReadOnlyDictionary<string, FieldConfiguration>? fields = null)
+        string? templateViewBox = null, IReadOnlyDictionary<string, FieldConfiguration>? fields = null,
+        IReadOnlyList<string>? variantGroups = null, string? visibleVariant = null)
     {
         if (string.IsNullOrWhiteSpace(svgTemplatePath))
         {
@@ -47,6 +49,11 @@ public sealed partial class SvgCardRenderer
         FieldConfiguration.Validate(this.fields);
         this.templateGroupId = templateGroupId;
         this.templateViewBox = templateViewBox;
+        if (variantGroups != null)
+        {
+            SelectVariant(variantGroups, visibleVariant);
+            centerContent = true;
+        }
 
         EnsureTemplateExists();
     }
@@ -74,7 +81,23 @@ public sealed partial class SvgCardRenderer
 //        Console.WriteLine($"Creating SVG of {(values.TryGetValue("name", out var name) || values.TryGetValue("name_short", out name) ? name : "<unknown>")}");
 
         string svgContent = BuildFilledSvg(values);
-        return RenderSvgToPng(svgContent, targetWidthPx, targetHeightPx);
+        return RenderSvgToPng(svgContent, targetWidthPx, targetHeightPx, centerContent);
+    }
+
+    private void SelectVariant(IReadOnlyList<string> variantGroups, string? visibleVariant)
+    {
+        string? VariantName(XElement group) => (string?)group.Attribute("data-field") ?? (string?)group.Attribute("id");
+        var groups = variantGroups.Select(name =>
+            svgRootTemplate.Descendants(SvgNs + "g").SingleOrDefault(group => VariantName(group) == name)
+            ?? throw new InvalidOperationException($"SVG-Variantengruppe '{name}' fehlt.")).ToList();
+        var selected = groups.SingleOrDefault(group => VariantName(group) == visibleVariant)
+            ?? throw new InvalidOperationException($"SVG-Variante '{visibleVariant}' fehlt.");
+
+        // Hide other motif layers, including their common background shapes.
+        foreach (var layer in groups.Select(group => group.Parent!).Distinct())
+            SetDisplay(layer, ReferenceEquals(layer, selected.Parent));
+        foreach (var group in groups)
+            SetDisplay(group, ReferenceEquals(group, selected));
     }
 
     private void EnsureTemplateExists()
@@ -715,7 +738,7 @@ public sealed partial class SvgCardRenderer
 
     private sealed record SkillEntry(string Label, string? Dice);
 
-    private static byte[] RenderSvgToPng(string svgContent, int widthPx, int heightPx)
+    private static byte[] RenderSvgToPng(string svgContent, int widthPx, int heightPx, bool centerContent)
     {
         var svg = new SKSvg();
 
@@ -741,6 +764,8 @@ public sealed partial class SvgCardRenderer
         using var canvas = new SKCanvas(bitmap);
 
         canvas.Clear(SKColors.White);
+        if (centerContent)
+            canvas.Translate((widthPx - bounds.Width * scale) / 2, (heightPx - bounds.Height * scale) / 2);
         canvas.Scale(scale);
         canvas.Translate(-bounds.Left, -bounds.Top);
         canvas.DrawPicture(picture);

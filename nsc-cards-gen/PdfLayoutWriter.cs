@@ -126,6 +126,8 @@ public sealed class PdfLayoutWriter
                 1,
                 (int)((pageWidthPt - 2 * layoutOptions.MarginPt + layoutOptions.GapXPt)
                     / (layoutOptions.CardWidthPt + layoutOptions.GapXPt)));
+            if (layoutOptions.MaxColumnsPerPage is > 0)
+                columnsPerPage = Math.Min(columnsPerPage, layoutOptions.MaxColumnsPerPage.Value);
 
             rowsPerPage = Math.Max(
                 1,

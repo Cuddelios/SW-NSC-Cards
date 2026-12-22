@@ -1,94 +1,6 @@
 {
   "configurations": [
     {
-      "name": "Loot und Barrieren kombiniert",
-      "output": "loot_barrier_cards",
-      "meinspielCardCount": 110,
-      "cardSets": [
-        {
-          "name": "Loot Cards",
-          "template": "loot_template.svg",
-          "backcard": "npc_card_back_diamonds.svg",
-          "titlecard": "title_loot.svg",
-          "data": "loot_settings.csv",
-          "fields": {
-            "consumption": {
-              "aliases": [
-                "consumtion"
-              ]
-            },
-            "name_short": {
-              "type": "text",
-              "wrapLength": 16
-            },
-            "description": {
-              "type": "text",
-              "wrapLength": 29,
-              "offsetAfter": [
-                "skills_text",
-                "edges"
-              ],
-              "offsetY": 0.5
-            },
-            "skills_text": {
-              "type": "skillLabels",
-              "defaultValue": ""
-            },
-            "edges": {
-              "type": "list",
-              "offsetAfter": [
-                "skills_text"
-              ]
-            }
-          }
-        },
-        {
-          "name": "Barrier Cards",
-          "template": "barriers_template.svg",
-          "backcard": "npc_card_back_clubs.svg",
-          "titlecard": "title_barriers.svg",
-          "data": "barrier_settings.csv",
-          "fields": {
-            "name_short": {
-              "type": "text",
-              "wrapLength": 16
-            },
-            "weapons": {
-              "type": "list"
-            },
-            "fail_text": {
-              "type": "text",
-              "wrapLength": 20
-            },
-            "description": {
-              "type": "text",
-              "wrapLength": 29,
-              "offsetAfter": [
-                "skills_text",
-                "edges"
-              ],
-              "offsetY": 0.5
-            },
-            "consumption": {
-              "aliases": [
-                "consumtion"
-              ]
-            },
-            "skills_text": {
-              "type": "skillLabels",
-              "defaultValue": ""
-            },
-            "edges": {
-              "type": "list",
-              "offsetAfter": [
-                "skills_text"
-              ]
-            }
-          }
-        }
-      ]
-    },
-    {
       "name": "Loot Cards",
       "template": "loot_template.svg",
       "backcard": "npc_card_back_diamonds.svg",
@@ -179,6 +91,9 @@
       "data": "npc_settings_normal.csv",
       "output": "enemy_cards",
       "fields": {
+                "size": {
+          "type": "selection"
+        },
         "skills_dices": {
           "type": "skillDice",
           "source": "skills_text",
@@ -219,6 +134,9 @@
       "data": "npc_settings_wc.csv",
       "output": "wildcard_enemy_cards",
       "fields": {
+                "size": {
+          "type": "selection"
+        },
         "skills_dices": {
           "type": "skillDice",
           "source": "skills_text",
@@ -253,8 +171,8 @@
     },
     {
       "name": "Demon Cards",
-      "template": "npc_template_demon.svg",
-      "backcard": "npc_card_back_sprades_wc.svg",
+      "template": "npc_template_enemy.svg",
+      "backcard": "npc_card_back_sprades.svg",
       "titlecard": "title_enemies_wc.svg",
       "data": "npc_settings_demon.csv",
       "output": "demon_enemy_cards",
@@ -369,6 +287,29 @@
           "boxWidth": 46
         }
       }
+    },
+    {
+      "name": "Aktionskarten (Leerkarten)",
+      "template": "action_template.svg",
+      "output": "action_cards",
+      "a4RepeatRows": 2,
+      "fillerGroups": [
+        "Am Boden",
+        "Deckung",
+        "Verteidiegen",
+        "Zielen",
+        "Rücksichtslos",
+        "Hinterhältig"
+      ]
+    },
+    {
+      "name": "Leerkarten 126 x 76 mm",
+      "template": "Card_Blank_Large.svg",
+      "output": "blank_cards_large",
+      "fillerGroups": [
+        "front",
+        "back"
+      ]
     }
   ]
 }

@@ -49,7 +49,7 @@ static class BatchChecks
             Check(Color(independentBatch.RenderFront(independentBatch.Cards[0], 10, 10)) == SKColors.Blue
                 && Color(independentBatch.RenderFront(independentBatch.Cards[1], 10, 10)) == SKColors.Lime,
                 "Field definitions must remain independent per set with the same template");
-            foreach (int? expected in new int?[] { 3, 5, 0, null })
+            foreach (int? expected in new int?[] { 3, 5, 0 })
             {
                 config.MeinspielCardCount = expected;
                 bool rejected = false;
@@ -57,6 +57,24 @@ static class BatchChecks
                 catch (InvalidOperationException) { rejected = true; }
                 Check(rejected, $"Invalid target {expected} accepted");
             }
+            config.MeinspielCardCount = null;
+            Check(CardBatch.Prepare(config, false, true).MeinspielCards.Count == 4, "Combined sets work without a fixed count");
+            Check(MeinspielOrderPlanner.Plan(0).Count == 0, "Empty order");
+            Check(MeinspielOrderPlanner.Plan(24).SequenceEqual(new[] { 33 }), "24 cards fit in 33");
+            Check(MeinspielOrderPlanner.Plan(110).SequenceEqual(new[] { 110 }), "110 cards fit exactly in 110");
+            Check(MeinspielOrderPlanner.Plan(111).SequenceEqual(new[] { 56, 56 }), "111 cards require two orders");
+            Check(MeinspielOrderPlanner.Plan(112).SequenceEqual(new[] { 56, 56 }), "Exact fit with two 56-card orders");
+            Check(MeinspielOrderPlanner.Plan(143).SequenceEqual(new[] { 110, 33 }), "Mixed order capacities");
+            Check(MeinspielOrderPlanner.Plan(144).SequenceEqual(new[] { 110, 56 }), "144 cards exceed 110 plus 33");
+            Check(MeinspielOrderPlanner.Plan(122).SequenceEqual(new[] { 110, 33 }), "Fewer orders preferred over an exact fit");
+            Check(MeinspielOrderPlanner.Plan(299).SequenceEqual(new[] { 110, 110, 110 }), "Three large orders");
+            var groups = CardBatch.GroupBySize([batch, independentBatch]);
+            Check(groups.Count == 1 && groups[0].MeinspielCards.Count == 6, "Same-size batches combined");
+            Check(Color(groups[0].RenderFront(groups[0].MeinspielCards[4], 10, 10)) == SKColors.Blue, "Grouped renderer");
+            var orderCards = groups[0].MeinspielCards.ToList();
+            groups[0].PadWithBlankCards(orderCards, 33);
+            Check(orderCards.Count == 33 && Color(groups[0].RenderFront(orderCards[32], 10, 10)) == SKColors.White
+                && Color(groups[0].RenderBack(orderCards[32], 10, 10)) == SKColors.White, "Blank order padding");
             config.MeinspielCardCount = 99;
             Check(CardBatch.Prepare(config, false, false).Cards.Count == 3, "A4 should not require MeinSpiel target equality");
             Check(CardBatch.Prepare(config.CardSets[0], false, true).MeinspielCards.Count == 3, "Legacy single set");
@@ -89,9 +107,7 @@ static class BatchChecks
                 using var process = System.Diagnostics.Process.Start(start)!;
                 var stdout = process.StandardOutput.ReadToEndAsync();
                 var stderr = process.StandardError.ReadToEndAsync();
-                process.StandardInput.WriteLine("a");
-                process.StandardInput.WriteLine("n");
-                process.StandardInput.WriteLine("j");
+                process.StandardInput.WriteLine("2");
                 process.StandardInput.Close();
                 if (!process.WaitForExit(20000)) { process.Kill(true); throw new Exception("CLI preflight timed out"); }
                 Check(process.ExitCode == 1 && stderr.Result.Contains("erwartet 5,") && stderr.Result.Contains("First: 3, Second: 1"), "CLI count error: " + stderr.Result + stdout.Result);

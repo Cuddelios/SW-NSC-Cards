@@ -1,3 +1,5 @@
+using SkiaSharp;
+
 namespace SvgPdfGenerator;
 
 public sealed class CardConfiguration
@@ -14,6 +16,8 @@ public sealed class CardConfiguration
     public int? MeinspielCardCount { get; set; }
     public int? ExpectedCardCount { get; set; }
     public bool SingleCardPages { get; set; }
+    public List<string>? FillerGroups { get; set; }
+    public int? A4RepeatRows { get; set; }
 }
 
 /// <summary>Prepares every card before any PDF is opened; renderer bindings are not CSV metadata.</summary>
@@ -22,16 +26,71 @@ public sealed class CardBatch
     public List<Dictionary<string, string>> Cards { get; } = [];
     public List<Dictionary<string, string>> MeinspielCards { get; } = [];
     public (double Width, double Height) CardSizePt { get; private set; }
+    public bool IsFiller { get; private set; }
     private readonly Dictionary<IReadOnlyDictionary<string, string>, (SvgCardRenderer Front, SvgCardRenderer Back)> renderers = new(ReferenceEqualityComparer.Instance);
+    private readonly Dictionary<string, string> blankCard = new();
+    private int fillerCardIndex;
+
+    public bool HasSameSize(CardBatch other)
+        => Math.Abs(CardSizePt.Width - other.CardSizePt.Width) <= .01
+            && Math.Abs(CardSizePt.Height - other.CardSizePt.Height) <= .01;
 
     public byte[] RenderFront(IReadOnlyDictionary<string, string> row, int width, int height)
-        => renderers[row].Front.RenderCardAsPng(row, width, height);
+        => ReferenceEquals(row, blankCard) ? RenderBlank(width, height) : renderers[row].Front.RenderCardAsPng(row, width, height);
 
     public byte[] RenderBack(IReadOnlyDictionary<string, string> row, int width, int height)
-        => renderers[row].Back.RenderCardAsPng(row, width, height);
+        => ReferenceEquals(row, blankCard) ? RenderBlank(width, height) : renderers[row].Back.RenderCardAsPng(row, width, height);
+
+    public static List<CardBatch> GroupBySize(IEnumerable<CardBatch> batches)
+    {
+        var groups = new List<CardBatch>();
+        foreach (var batch in batches.Where(batch => batch.MeinspielCards.Count > 0))
+        {
+            var group = groups.FirstOrDefault(group => group.HasSameSize(batch));
+            if (group == null)
+            {
+                group = new CardBatch { CardSizePt = batch.CardSizePt };
+                groups.Add(group);
+            }
+            group.MeinspielCards.AddRange(batch.MeinspielCards);
+            foreach (var (row, renderer) in batch.renderers)
+                group.renderers.Add(row, renderer);
+        }
+        return groups;
+    }
+
+    public void PadWithBlankCards(List<Dictionary<string, string>> cards, int capacity, CardBatch? filler = null)
+    {
+        if (filler != null && (!filler.IsFiller || !HasSameSize(filler)))
+            throw new InvalidOperationException("Die Leerkarten-Konfiguration muss zum Kartenformat passen.");
+        while (cards.Count < capacity)
+        {
+            if (filler == null)
+            {
+                cards.Add(blankCard);
+                continue;
+            }
+            var source = filler.Cards[fillerCardIndex % filler.Cards.Count];
+            fillerCardIndex++;
+            var row = new Dictionary<string, string>(source);
+            renderers.Add(row, filler.renderers[source]);
+            cards.Add(row);
+        }
+    }
+
+    private static byte[] RenderBlank(int width, int height)
+    {
+        using var bitmap = new SKBitmap(width, height);
+        bitmap.Erase(SKColors.White);
+        using var image = SKImage.FromBitmap(bitmap);
+        using var png = image.Encode(SKEncodedImageFormat.Png, 100);
+        return png.ToArray();
+    }
 
     public static CardBatch Prepare(CardConfiguration configuration, bool useConfigurationDirectories, bool exportMeinspiel)
     {
+        if (configuration.FillerGroups != null)
+            return PrepareFiller(configuration, useConfigurationDirectories);
         if (configuration.MeinspielCardCount is <= 0)
             throw new InvalidOperationException($"'{configuration.Name}': meinspielCardCount muss positiv sein.");
         if (configuration.CardSets is { Count: 0 })
@@ -40,9 +99,6 @@ public sealed class CardBatch
             || !string.IsNullOrWhiteSpace(configuration.Template) || !string.IsNullOrWhiteSpace(configuration.Backcard)
             || !string.IsNullOrWhiteSpace(configuration.Titlecard)))
             throw new InvalidOperationException($"'{configuration.Name}': cardSets darf nicht mit einzelnen CSV-/Vorlagenangaben kombiniert werden.");
-        if (exportMeinspiel && configuration.CardSets != null && configuration.MeinspielCardCount == null)
-            throw new InvalidOperationException($"'{configuration.Name}': Für kombinierte MeinSpiel-Ausgaben ist meinspielCardCount erforderlich.");
-
         var batch = new CardBatch();
         var counts = new List<string>();
         foreach (var set in configuration.CardSets ?? [configuration])
@@ -99,6 +155,29 @@ public sealed class CardBatch
             throw new InvalidOperationException($"Kartenanzahl für '{configuration.Name}': erwartet {expectedCards}, tatsächlich {batch.Cards.Count}.");
         if (exportMeinspiel && configuration.MeinspielCardCount is int expected && batch.MeinspielCards.Count != expected)
             throw new InvalidOperationException($"MeinSpiel-Kartenanzahl für '{configuration.Name}' stimmt nicht: erwartet {expected}, tatsächlich {batch.MeinspielCards.Count} (inklusive Titelkarten; {string.Join(", ", counts)}). Es wurden keine PDFs erzeugt.");
+        return batch;
+    }
+
+    private static CardBatch PrepareFiller(CardConfiguration configuration, bool useConfigurationDirectories)
+    {
+        var groups = configuration.FillerGroups!;
+        if (groups.Count == 0 || groups.Count % 2 != 0 || groups.Distinct().Count() != groups.Count)
+            throw new InvalidOperationException($"'{configuration.Name}': fillerGroups benötigt eine gerade Anzahl eindeutiger Gruppen.");
+        if (configuration.CardSets != null || !string.IsNullOrWhiteSpace(configuration.Data)
+            || !string.IsNullOrWhiteSpace(configuration.Backcard) || !string.IsNullOrWhiteSpace(configuration.Titlecard))
+            throw new InvalidOperationException($"'{configuration.Name}': fillerGroups verwendet nur eine SVG-Vorlage.");
+
+        string path = useConfigurationDirectories ? Path.Combine("templates", configuration.Template) : configuration.Template;
+        var batch = new CardBatch { IsFiller = true };
+        for (int i = 0; i < groups.Count; i += 2)
+        {
+            var front = new SvgCardRenderer(path, variantGroups: groups, visibleVariant: groups[i]);
+            var back = new SvgCardRenderer(path, variantGroups: groups, visibleVariant: groups[i + 1]);
+            batch.CardSizePt = front.SizePt;
+            var row = new Dictionary<string, string> { ["name"] = $"{groups[i]} / {groups[i + 1]}" };
+            batch.Cards.Add(row);
+            batch.renderers.Add(row, (front, back));
+        }
         return batch;
     }
 }

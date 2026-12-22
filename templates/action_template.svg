@@ -1,0 +1,157 @@
+<svg width="65mm" height="97mm" version="1.1" viewBox="0 0 65 97" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <title>Aktionskarten</title>
+  <g display="none">
+    <rect y="2.2204e-16" width="65" height="36" display="inline" fill="#aef"/>
+    <rect y="76.8" width="65" height="20.37" display="inline" fill="#b7c8b7"/>
+    <g transform="matrix(1.8964 0 0 1.8964 -46.626 6.0031)" display="none" stroke="#000" data-field="Am Boden">
+      <ellipse cx="42.003" cy="27.028" rx="5.8768" ry="5.597" display="inline" fill="#aef" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width=".2"/>
+      <path d="m43.078 26.837c.93207.01184 2.0441-.11867 2.8526-.29356.14803-.03208.22594-.23408.37014-.21697.29091.03457.47099.35008.64456.63179.13154.21352-.0073.5169-.01277.49779m-8.3604-.28116c-.50393.17888-1.1359-.09435-1.4103.11364-.34631.26242.19145.38636.19145.38636m1.3789-.81956.2888.92057c.12105.19224-1.2268-.1551-1.7051-.04463-.19418.04487.06446.47795.26328.49155.60821.04167 1.3684.24839 1.9208.19546.144-.01373.27324-.13986.24304-.28133-.05688-.26647-.26609-1.1463-.25271-1.1552m.24723.89067c.6545.07399 1.6025.08215 2.5931.05694.58067-.0148.95261.25268 1.512.22168.92339-.05114 1.666-.27505 2.1664-.32297.29809-.02853.90112.41544 1.1239.21533.19121-.17179-.10311-.43818-.32509-.56776-.96319-.56227-.83604-.11565-1.0668-.13346-.4958-.03835-.80458-.05883-1.6834-.10867-.53162-.03019-1.1375-.66832-1.9212-.61719-.53381.0348-1.4423.18628-2.0707.0071-.27838-.07919-.51487-.44608-.7913-.53184-.26171-.08121-.50694-.02154-.66549.11364-.15728.134-.13283.44832-.13036.63414.0041.30748.47569.74317.47569.74317m-.55756-.99625c-.39555.0264-.77472-.38308-.75283-.76121.0225-.38841.30791-.72088.69539-.75574.57712-.05197.89103.58634.81117.89595" display="inline" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width=".2"/>
+      <g transform="matrix(.13196 0 0 .13196 26.032 37.143)" display="inline" stroke-linecap="round" stroke-linejoin="round" stroke-width=".79918">
+        <text transform="translate(2.2477e-6)" x="59.217762" y="44.2271" display="inline" fill="#000000" font-family="'Comic Sans MS'" font-size="16.916px" stroke="none" style="font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal" xml:space="preserve"><tspan x="59.217762" y="44.2271">-2</tspan></text>
+        <path d="m92.425 46.255 14.136-10.14.52917-7.276-7.276.59531-10.257 13.988z" fill="#dbe2e3" stroke="#000"/>
+        <path d="m91.055 44.863 11.669-11.79" fill="none" stroke="#000"/>
+        <path d="m87.643 41.606 6.6807 6.5484-1.531 1.4609-6.671-6.6203z" fill="#ffe680" stroke="#000"/>
+        <path d="m90.82 47.724-3.7997 3.7182s.09445-1.1363-.74698-2.0074c-.71036-.73544-2.0699-.48675-2.0699-.48675l3.9344-3.8953z" fill="#c87137" stroke="#000"/>
+        <path d="m86.445 46.714 2.6659 2.7361" fill="none" stroke="#000"/>
+        <path d="m83.04 52.838c.76532.82503 2.3859.84479 3.2097.07818.98709-.91852.99278-2.5646.04677-3.4893-.69392-.67833-2.554-.66151-3.2846.12462-.66706.71775-1.0925 1.7966.02809 3.2865z" fill="#ffe680" stroke="#000"/>
+        <path d="m91.744 26.987.06615 7.6729" fill="none" stroke="#000"/>
+        <path d="m101.07 44.119h7.8052" fill="none" stroke="#000"/>
+        <path d="m109.47 36.843 2.6458-.13229" fill="none" stroke="#000"/>
+        <path d="m109.14 26.723.99219-1.1245" fill="none" stroke="#000"/>
+        <path d="m99.153 23.482-.06615 2.8443" fill="none" stroke="#000"/>
+      </g>
+      <g transform="matrix(.14871 0 0 .14871 33.413 30.045)" display="inline" stroke-width=".50534">
+        <circle transform="matrix(3.5458 0 0 3.5458 44.077 -39.631)" cx="20.869" cy="34.224" r="5" display="inline" fill="#fff" stroke="none"/>
+        <path d="m107.55 69.807 15.819 15.871m1.4143-2.1711-9.1156-11.74-8.141-1.9836 1.9396 8.1079 11.724 9.2479m4.6843-.8646 5.085 4.9578-1.9422 2.0358-4.9201-5.2253m-3.2325 1.9432c-.69636.10501-1.6918-1.5406-1.6918-1.5406l4.2206-2.757 2.8037-4.3252s1.4064 1.1133 1.535 1.6817c.12857.56837-2.705 4.3618-2.705 4.3618s-3.4661 2.4743-4.1625 2.5793z" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width=".50534"/>
+        <path d="m111.89 88.073-5.0271 5.1924-1.9844-1.9678 5.1759-5.0105m-.29766-4.9444 2.7947 4.3491 4.2995 2.7451s-1.0979 1.3736-1.6867 1.4883c-.58878.11469-4.2664-2.5797-4.2664-2.5797s-2.7011-3.4016-2.6293-4.1837c.0718-.78213 1.4883-1.819 1.4883-1.819zm7.5406 3.7042-2.5797 2.0174m.39687-3.9357-2.5962 2.497m.24805-4.2333-1.604 2.034m9.773-6.135 7.4083-7.491m-10.021 4.2995 1.9182-2.3316 8.1525-1.9513-1.9348 8.1194-3.2412 2.4143" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width=".50534"/>
+        <text transform="matrix(3.5458 0 0 3.5458 44.077 -39.631)" x="9.4919291" y="35.917179" display="inline" fill="#000000" font-family="'Comic Sans MS'" font-size="4.2333px" stroke="none" stroke-linecap="round" stroke-linejoin="round" stroke-width=".2" style="font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal" xml:space="preserve"><tspan x="9.4919291" y="35.917179">-2</tspan></text>
+      </g>
+      <text transform="matrix(.52731 0 0 .52731 24.586 -3.1655)" x="9.3927116" y="80.565613" display="inline" fill="#000000" font-family="'MV Boli'" font-size="3.175px" stroke="none" stroke-linecap="round" stroke-linejoin="round" stroke-width=".2" style="font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal" xml:space="preserve"><tspan x="9.3927116" y="80.565613">Aufstehen kostet 2″ Bewegung.</tspan></text>
+      <text transform="matrix(.52731 0 0 .52731 24.586 -3.1655)" x="11.244791" y="17.859375" display="inline" fill="#000000" font-family="'MV Boli'" font-size="3.175px" stroke="none" stroke-linecap="round" stroke-linejoin="round" stroke-width=".2" style="font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal" xml:space="preserve"><tspan x="11.244791" y="17.859375">Fernkampfangriffe ab 3″ −4</tspan><tspan x="11.244791" y="21.828125"/><tspan x="11.244791" y="25.796875">Flächenangriffe </tspan><tspan x="11.244791" y="29.765625">-4 Punkte Schaden</tspan><tspan x="11.244791" y="33.734375"/></text>
+      <text x="36.298244" y="2.2896624" display="inline" fill="#006680" font-family="'MV Boli'" font-size="2.2323px" stroke="#006680" stroke-linecap="round" stroke-linejoin="round" stroke-width=".10546" style="font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal" xml:space="preserve"><tspan x="36.298244" y="2.2896624" fill="#006680" stroke="#006680" stroke-width=".10546">Am Boden</tspan></text>
+    </g>
+    <g transform="matrix(1.8964 0 0 1.8964 -46.626 6.0031)" display="none" stroke-linecap="round" stroke-linejoin="round" data-field="Deckung">
+      <ellipse cx="42.003" cy="27.028" rx="5.8768" ry="5.597" display="inline" fill="#aef" stroke="#000" stroke-width=".2"/>
+      <path d="m39.423 24.867.24556-.09354 4.3498.51449m-5.0267 3.9796.40113-.247m.39552-4.5769-.0075.51223m-1.8964-.34685c.06392.0128 1.0647.20076 1.0647.20076m.04182 4.4563-1.0848-.25794-.01278-4.404.90344-.33331.99871.17581-.84429.37164zm5.0125.77224-4.603-1.0153-.04818-4.1294 4.6785.60005m-4.644 2.0773 4.5962.89449m-4.5649-1.8445 4.5865.76855m-4.6414-1.8033 4.6451.74636m2.1116 3.8773-.8725.50816-1.2241-.32918-.0032-5.0656.89807-.38032 1.1742.16938zm-.03575-5.1008-.84638.473m-1.2145-.25567 1.2145.23011.01278 5.1647" display="inline" fill="none" stroke="#000" stroke-width=".2"/>
+      <text transform="matrix(.52731 0 0 .52731 24.586 -3.1655)" x="6.7255983" y="16.057526" display="inline" fill="#000000" font-family="'MV Boli'" font-size="3.175px" stroke-width=".2" style="font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal" xml:space="preserve"><tspan x="6.7255983" y="16.057526">Angriffe gegen die Figur erhalten </tspan><tspan x="6.7255983" y="20.113907">−2 bei leichter, </tspan><tspan x="6.7255983" y="24.170286">−4 bei mittlerer, </tspan><tspan x="6.7255983" y="28.226667">−6 bei schwerer und </tspan><tspan x="6.7255983" y="32.283047">−8 bei fast vollständiger Deckung.</tspan></text>
+      <text x="37.558243" y="2.1697636" display="inline" fill="#006680" font-family="'MV Boli'" font-size="2.2323px" stroke="#006680" stroke-width=".10546" style="font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal" xml:space="preserve"><tspan x="37.558243" y="2.1697636" fill="#006680" stroke="#006680" stroke-width=".10546">Deckung</tspan></text>
+    </g>
+    <g transform="matrix(1.8964 0 0 1.8964 -46.626 6.0031)" display="none" stroke="#000" stroke-width=".2" data-field="Verteidiegen">
+      <ellipse cx="42.003" cy="27.028" rx="5.8768" ry="5.597" display="inline" fill="#aef" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width=".2"/>
+      <path d="m41.894 23.524.10833 7.1143m-3.0133-5.8302 2.8891-1.3362 2.9613 1.3362c-.10021 2.1908.49942 3.9994-2.853 5.8865-3.4242-2.004-2.8048-3.4919-2.9974-5.8865z" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width=".25809"/>
+      <rect transform="matrix(.52731 0 0 .52731 24.586 -3.1655)" y="28" width="65" height="14" display="inline" fill="#5df" stroke="none"/>
+      <g transform="matrix(.14871 0 0 .14871 24.937 3.1467)" display="inline" stroke-width=".50534">
+        <circle transform="matrix(3.5458 0 0 3.5458 44.077 -39.631)" cx="20.869" cy="34.224" r="5" display="inline" fill="#fff" stroke="none"/>
+        <path d="m107.55 69.807 15.819 15.871m1.4143-2.1711-9.1156-11.74-8.141-1.9836 1.9396 8.1079 11.724 9.2479m4.6843-.8646 5.085 4.9578-1.9422 2.0358-4.9201-5.2253m-3.2325 1.9432c-.69636.10501-1.6918-1.5406-1.6918-1.5406l4.2206-2.757 2.8037-4.3252s1.4064 1.1133 1.535 1.6817c.12857.56837-2.705 4.3618-2.705 4.3618s-3.4661 2.4743-4.1625 2.5793z" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width=".50534"/>
+        <path d="m111.89 88.073-5.0271 5.1924-1.9844-1.9678 5.1759-5.0105m-.29766-4.9444 2.7947 4.3491 4.2995 2.7451s-1.0979 1.3736-1.6867 1.4883c-.58878.11469-4.2664-2.5797-4.2664-2.5797s-2.7011-3.4016-2.6293-4.1837c.0718-.78213 1.4883-1.819 1.4883-1.819zm7.5406 3.7042-2.5797 2.0174m.39687-3.9357-2.5962 2.497m.24805-4.2333-1.604 2.034m9.773-6.135 7.4083-7.491m-10.021 4.2995 1.9182-2.3316 8.1525-1.9513-1.9348 8.1194-3.2412 2.4143" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width=".50534"/>
+        <text transform="matrix(3.5458 0 0 3.5458 44.077 -39.631)" x="9.4919291" y="35.917179" display="inline" fill="#000000" font-family="'Comic Sans MS'" font-size="4.2333px" stroke="none" stroke-linecap="round" stroke-linejoin="round" stroke-width=".2" style="font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal" xml:space="preserve"><tspan x="9.4919291" y="35.917179">+4</tspan></text>
+      </g>
+      <text transform="matrix(.52731 0 0 .52731 24.586 -3.1655)" x="8.7679119" y="16.39571" display="inline" fill="#000000" font-family="'MV Boli'" font-size="3.175px" stroke="none" stroke-linecap="round" stroke-linejoin="round" stroke-width=".2" style="font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal" xml:space="preserve"><tspan x="8.7679119" y="16.39571">Gilt für den Zug. </tspan><tspan x="8.7679119" y="20.36446">Normale Bewegung ist möglich, </tspan><tspan x="8.7679119" y="24.33321">Sprinten entfällt.</tspan></text>
+      <text x="35.740723" y="2.2896624" display="inline" fill="#006680" font-family="'MV Boli'" font-size="2.2323px" stroke="#006680" stroke-linecap="round" stroke-linejoin="round" stroke-width=".10546" style="font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal" xml:space="preserve"><tspan x="35.740723" y="2.2896624" fill="#006680" stroke="#006680" stroke-width=".10546">Verteidigen</tspan></text>
+    </g>
+  </g>
+  <g display="none">
+    <rect x="2.2204e-16" width="65" height="36" display="inline" fill="#ffd5d5" stroke-linecap="round" stroke-linejoin="round" stroke-width=".1837"/>
+    <rect y="76.63" width="65" height="20.37" display="inline" fill="#b7c8b7" stroke-linecap="round" stroke-linejoin="round" stroke-width=".14025"/>
+    <g transform="matrix(1.8964 0 0 1.8964 -25.77 8.0644)" display="none" data-field="Zielen">
+      <ellipse cx="31.005" cy="27.406" rx="5.8768" ry="5.597" display="inline" fill="#ffd5d5" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width=".2"/>
+      <path d="m30.911 27.078.43839.56897m-.53504-.06734.63169-.43429m-5.0831.24068 3.3953.0099m1.3127 1.293c0 .0987-.0099 3.4151-.0099 3.4151m1.3621-4.7278 3.3756.01974m-4.7377-4.6883.0099 3.3558m2.24 1.3146a2.2153 2.2449 0 01-2.2153 2.2449 2.2153 2.2449 0 01-2.2153-2.2449 2.2153 2.2449 0 012.2153-2.2449 2.2153 2.2449 0 012.2153 2.2449zm1.1969.01339a3.427 3.3932 0 01-3.427 3.3932 3.427 3.3932 0 01-3.427-3.3932 3.427 3.3932 0 013.427-3.3932 3.427 3.3932 0 013.427 3.3932z" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width=".42308"/>
+      <text x="17.913536" y="3.7539463" fill="#000000" font-family="'MV Boli'" font-size="1.6742px" stroke-linecap="round" stroke-linejoin="round" stroke-width=".10546" style="font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal" xml:space="preserve"><tspan x="17.913536" y="3.7539463">Einen ganzen Zug lang ohne </tspan><tspan x="17.913536" y="5.846684">eigene Bewegung auf ein Ziel </tspan><tspan x="17.913536" y="7.9394217">anlegen.</tspan></text>
+      <g transform="matrix(.13196 0 0 .13196 19.369 36.021)" display="inline" stroke-linecap="round" stroke-linejoin="round" stroke-width=".79918">
+        <text transform="translate(2.2477e-6)" x="59.217762" y="44.2271" display="inline" fill="#000000" font-family="'Comic Sans MS'" font-size="16.916px" style="font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal" xml:space="preserve"><tspan x="59.217762" y="44.2271" font-family="'Comic Sans MS'" font-size="16.916px" stroke-width=".79918" style="font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal">+2</tspan></text>
+        <path d="m92.425 46.255 14.136-10.14.52917-7.276-7.276.59531-10.257 13.988z" fill="#dbe2e3" stroke="#000"/>
+        <path d="m91.055 44.863 11.669-11.79" fill="none" stroke="#000"/>
+        <path d="m87.643 41.606 6.6807 6.5484-1.531 1.4609-6.671-6.6203z" fill="#ffe680" stroke="#000"/>
+        <path d="m90.82 47.724-3.7997 3.7182s.09445-1.1363-.74698-2.0074c-.71036-.73544-2.0699-.48675-2.0699-.48675l3.9344-3.8953z" fill="#c87137" stroke="#000"/>
+        <path d="m86.445 46.714 2.6659 2.7361" fill="none" stroke="#000"/>
+        <path d="m83.04 52.838c.76532.82503 2.3859.84479 3.2097.07818.98709-.91852.99278-2.5646.04677-3.4893-.69392-.67833-2.554-.66151-3.2846.12462-.66706.71775-1.0925 1.7966.02809 3.2865z" fill="#ffe680" stroke="#000"/>
+        <path d="m91.744 26.987.06615 7.6729" fill="none" stroke="#000"/>
+        <path d="m101.07 44.119h7.8052" fill="none" stroke="#000"/>
+        <path d="m109.47 36.843 2.6458-.13229" fill="none" stroke="#000"/>
+        <path d="m109.14 26.723.99219-1.1245" fill="none" stroke="#000"/>
+        <path d="m99.153 23.482-.06615 2.8443" fill="none" stroke="#000"/>
+      </g>
+      <rect x="13.589" y="9.2708" width="34.275" height="10.546" display="inline" fill="#faa"/>
+      <text x="17.125986" y="38.110184" display="inline" fill="#000000" font-family="'MV Boli'" font-size="1.6742px" stroke-linecap="round" stroke-linejoin="round" stroke-width=".10546" style="font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal" xml:space="preserve"><tspan x="17.125986" y="38.110184" fill="#000000" stroke-width=".10546">ohne Abzüge</tspan></text>
+      <text x="18.611118" y="11.861739" display="inline" fill="#000000" font-family="'MV Boli'" font-size="1.6742px" stroke-linecap="round" stroke-linejoin="round" stroke-width=".10546" style="font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal" xml:space="preserve"><tspan x="18.611118" y="11.861739">ignoriert 4 Punkte Abzug für </tspan><tspan x="18.611118" y="13.954476">Deckung, angesagtes Ziel,</tspan><tspan x="18.611118" y="16.047215">Größenkategorie, Reichweite, </tspan><tspan x="18.611118" y="18.139952">Geschwindigkeit</tspan><tspan x="18.611118" y="20.232689"/></text>
+      <text transform="matrix(.52731 0 0 .52731 13.589 -4.2524)" x="25.319386" y="10.426241" display="inline" fill="#800000" font-family="'MV Boli'" font-size="4.2333px" stroke="#800000" stroke-linecap="round" stroke-linejoin="round" stroke-width=".2" style="font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal" xml:space="preserve"><tspan x="25.319386" y="10.426241">Zielen</tspan></text>
+    </g>
+    <g transform="matrix(1.8964 0 0 1.8964 -69.765 5.3662)" display="none" stroke="#000" data-field="Rücksichtslos">
+      <ellipse cx="54.204" cy="27.364" rx="5.8768" ry="5.597" display="inline" fill="#ffd5d5" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width=".2"/>
+      <g transform="matrix(.44614 0 0 .44614 -7.2892 -39.376)" fill="#1a1a1a" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width=".34723">
+        <path d="m131.07 152.4-1.9513-1.0253-1.8521 1.0583z"/>
+        <path d="m131.8 150.85-4.5641-2.9435 4.7956.0992-.92605-4.2995 4.068 3.0427.92604-5.5232 3.7703 4.8617 3.5388-3.4726-.72761 4.4648 5.6224-1.4552-4.7625 4.7625.33073-2.3812-1.9182.29766-.19844-1.9513-2.1167 1.0914-2.4474-1.819-1.4883 2.5466-2.5466-1.4221-.0661 2.249-1.356.16536z"/>
+        <path d="m144.63 151.61 1.4221-1.1245 2.4474.16537z"/>
+        <path d="m135.07 154.42s-.49691.83148-1.2568.89297c-.77675.0629-1.1959-.52919-1.1906-.89297l.0661-4.5641s.34889-.77758 1.1576-.76068c.56208.0117.99218.56224.99218.56224s.66549-.91443 1.2898-1.0253 1.1245.49609 1.1245.49609.51432-1.1831 1.4552-1.1906c.93482-.007 1.5214 1.1576 1.5214 1.1576s.42873-.53625.95911-.52917c.68602.009 1.2237.89297 1.2237.89297l-.0992 4.7625c.006.37051-.4558.89728-1.1245.95912-.59672.0552-1.2237-.76068-1.2237-.76068s-.71005.93647-1.3891.95911c-.64509.0215-1.1245-1.0583-1.1245-1.0583s-.39395.93312-1.2237 1.0253c-.78698.0874-1.1575-.92604-1.1575-.92604z"/>
+        <path d="m136.98 155.61c.0271.21898.21758.4961.43822.4961h1.9844l1.9513.0331c.65215.0111.72017-.87344.73587-1.1741-.17577.21098-.55763.55814-.98391.5209-.67737-.0592-1.1328-.62012-1.1328-.62012s-.71885.74245-1.2733.78549c-.61885.048-1.2981-.81856-1.2981-.81856s-.45403.51539-.42168.77718z"/>
+      </g>
+      <ellipse cx="53.635" cy="42.185" rx="2.3677" ry="2.3183" display="inline" fill="#e5ff80" stroke="#000" stroke-linejoin="round" stroke-width=".079096"/>
+      <path d="m54.165 40.819.84488.24783s-.01655 1.3476-.27036 1.8925c-.25381.54489-1.1378 1.0364-1.1378 1.0364s-.80816-.4771-1.104-.99132c-.29581-.51423-.31542-1.8813-.31542-1.8813l1.104-.4506.33795.30415-.50692.95753.6759 1.0927-.30416-1.0589z" display="inline" fill="none" stroke="#000" stroke-linejoin="round" stroke-width=".13183"/>
+      <text x="40.361748" y="39.546005" display="inline" fill="#000000" font-family="'MV Boli'" font-size="1.6742px" stroke="none" stroke-linecap="round" stroke-linejoin="round" stroke-width=".10546" style="font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal" xml:space="preserve"><tspan x="40.361748" y="39.546005" stroke-width=".10546">Malus</tspan></text>
+      <text x="42.304665" y="2.5753412" display="inline" fill="#800000" font-family="'MV Boli'" font-size="2.2323px" stroke="#800000" stroke-linecap="round" stroke-linejoin="round" stroke-width=".10546" style="font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal" xml:space="preserve"><tspan x="42.304665" y="2.5753412" fill="#800000" font-family="'MV Boli'" font-size="2.2323px" stroke="#800000" stroke-width=".10546" style="font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal">Rücksichtsloser Angriff</tspan></text>
+      <g transform="matrix(.13196 0 0 .13196 37.71 6.2623)" display="inline" stroke-linecap="round" stroke-linejoin="round" stroke-width=".79918">
+        <text transform="translate(2.2477e-6)" x="59.217762" y="44.2271" display="inline" fill="#000000" font-family="'Comic Sans MS'" font-size="16.916px" stroke="none" style="font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal" xml:space="preserve"><tspan x="59.217762" y="44.2271">+2</tspan></text>
+        <path d="m92.425 46.255 14.136-10.14.52917-7.276-7.276.59531-10.257 13.988z" fill="#dbe2e3" stroke="#000"/>
+        <path d="m91.055 44.863 11.669-11.79" fill="none" stroke="#000"/>
+        <path d="m87.643 41.606 6.6807 6.5484-1.531 1.4609-6.671-6.6203z" fill="#ffe680" stroke="#000"/>
+        <path d="m90.82 47.724-3.7997 3.7182s.09445-1.1363-.74698-2.0074c-.71036-.73544-2.0699-.48675-2.0699-.48675l3.9344-3.8953z" fill="#c87137" stroke="#000"/>
+        <path d="m86.445 46.714 2.6659 2.7361" fill="none" stroke="#000"/>
+        <path d="m83.04 52.838c.76532.82503 2.3859.84479 3.2097.07818.98709-.91852.99278-2.5646.04677-3.4893-.69392-.67833-2.554-.66151-3.2846.12462-.66706.71775-1.0925 1.7966.02809 3.2865z" fill="#ffe680" stroke="#000"/>
+        <path d="m91.744 26.987.06615 7.6729" fill="none" stroke="#000"/>
+        <path d="m101.07 44.119h7.8052" fill="none" stroke="#000"/>
+        <path d="m109.47 36.843 2.6458-.13229" fill="none" stroke="#000"/>
+        <path d="m109.14 26.723.99219-1.1245" fill="none" stroke="#000"/>
+        <path d="m99.153 23.482-.06615 2.8443" fill="none" stroke="#000"/>
+      </g>
+      <g transform="translate(-25.929 -32.395)" display="inline" stroke-width=".2">
+        <path d="m85.161 41.532 1.5949.78028.52305-1.1318.48017 1.149 1.3719-.72026-.79743 1.4148 1.2862.24866-1.1061.65166.60022.59164-.61737-.06002.42873 1.2605-1.0375-.64309-.58307 1.0718-.68596-1.0804-.92605.41158.35156-1.089-1.2605-.5059.9775-.48875-.72884-.52305.89175-.23151z" fill="#fd5" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width=".10546"/>
+        <path d="m87.013 43.101.22294-.24009.19721.49732.57449-.41158-.25723.56592.5059.12004-.32452.13184.09301.25402-.28984-.01632.24697.53079-.66024-.54877-.18006.58307-.10411-.48693-.38951.29175.19351-.52508-.58307-.05145.48875-.26581-.2422-.25005.211-.0074-.30321-.51424z" fill="#ff2a2a" stroke="none"/>
+        <text x="81.568726" y="44.380566" display="inline" fill="#000000" font-family="'Comic Sans MS'" font-size="2.2322px" stroke="none" stroke-linecap="round" stroke-linejoin="round" stroke-width=".10546" style="font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal" xml:space="preserve"><tspan x="81.568726" y="44.380566">+2</tspan></text>
+      </g>
+    </g>
+    <g transform="matrix(1.8964 0 0 1.8964 -92.48 5.5785)" display="none" stroke="#000" stroke-width=".2" data-field="Hinterhältig">
+      <ellipse cx="66.181" cy="28.089" rx="5.8768" ry="5.597" display="inline" fill="#ffd5d5" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width=".2"/>
+      <path d="m67.593 28.226-.98648.41253.09865.2511s.12891.3452.4484.23317c.31949-.11203.15694-.49324.15694-.49324l.39011-.17936zm-.33322.80941m-3.1585-.80291.98648.41253-.09865.2511s-.12891.3452-.4484.23317c-.31949-.11203-.15694-.49324-.15694-.49324l-.39011-.17936zm.33322.80941m3.9356-1.0874c.13968.64657.09016 1.1767-.08071 1.6322l-4.8607.02691c-.24295-.44148-.24265-1.0393-.15246-1.695zm-.71744-3.5693c-.3626.49356-.56199 1.0013-.37666 1.5425 0 0-.69567-.36358-1.4977-.37666-1.7395-.02837-2.9407 1.5968-2.9684 3.085-.02704 1.45 1.5003 3.1635 2.9505 3.1568 1.4891-.007 2.9904-1.6405 3.1119-2.8877.08853-.90839-.55013-2.1788-.55602-2.1523.64938-.1213 1.203-.35315 1.2376-1.1838-.35952-.03811-.69554-.10614-1.3093.17936-.10137-.45438-.23129-.90876-.59189-1.3631z" display="inline" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width=".2"/>
+      <rect x="48.765" y="12.878" width="34.275" height="6.3277" display="inline" fill="#faa" stroke="none"/>
+      <text x="52.284454" y="39.473305" display="inline" fill="#000000" font-family="'MV Boli'" font-size="1.6742px" stroke="none" stroke-linecap="round" stroke-linejoin="round" stroke-width=".10546" style="font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal" xml:space="preserve"><tspan x="52.284454" y="39.473305">Ohne Steigerung</tspan></text>
+      <text x="52.784824" y="6.411068" display="inline" fill="#000000" font-family="'MV Boli'" font-size="1.6742px" stroke="none" stroke-linecap="round" stroke-linejoin="round" stroke-width=".10546" style="font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal" xml:space="preserve"><tspan x="52.784824" y="6.411068">Heimlichkeit gegen Wahrnehmung</tspan><tspan x="52.784824" y="8.5038052">Erfolg bei Steigerung </tspan><tspan x="52.784824" y="10.596543">(4 Punkte über Wahrnehmung)</tspan><tspan x="52.784824" y="12.689281"/></text>
+      <g transform="matrix(.13196 0 0 .13196 54.554 37.344)" display="inline" stroke-linecap="round" stroke-linejoin="round" stroke-width=".79918">
+        <text transform="translate(2.2477e-6)" x="59.217762" y="44.2271" display="inline" fill="#000000" font-family="'Comic Sans MS'" font-size="16.916px" stroke="none" style="font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal" xml:space="preserve"><tspan x="59.217762" y="44.2271" font-family="'Comic Sans MS'" font-size="16.916px" stroke-width=".79918" style="font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal">+2</tspan></text>
+        <path d="m92.425 46.255 14.136-10.14.52917-7.276-7.276.59531-10.257 13.988z" fill="#dbe2e3" stroke="#000"/>
+        <path d="m91.055 44.863 11.669-11.79" fill="none" stroke="#000"/>
+        <path d="m87.643 41.606 6.6807 6.5484-1.531 1.4609-6.671-6.6203z" fill="#ffe680" stroke="#000"/>
+        <path d="m90.82 47.724-3.7997 3.7182s.09445-1.1363-.74698-2.0074c-.71036-.73544-2.0699-.48675-2.0699-.48675l3.9344-3.8953z" fill="#c87137" stroke="#000"/>
+        <path d="m86.445 46.714 2.6659 2.7361" fill="none" stroke="#000"/>
+        <path d="m83.04 52.838c.76532.82503 2.3859.84479 3.2097.07818.98709-.91852.99278-2.5646.04677-3.4893-.69392-.67833-2.554-.66151-3.2846.12462-.66706.71775-1.0925 1.7966.02809 3.2865z" fill="#ffe680" stroke="#000"/>
+        <path d="m91.744 26.987.06615 7.6729" fill="none" stroke="#000"/>
+        <path d="m101.07 44.119h7.8052" fill="none" stroke="#000"/>
+        <path d="m109.47 36.843 2.6458-.13229" fill="none" stroke="#000"/>
+        <path d="m109.14 26.723.99219-1.1245" fill="none" stroke="#000"/>
+        <path d="m99.153 23.482-.06615 2.8443" fill="none" stroke="#000"/>
+      </g>
+      <g transform="matrix(.13196 0 0 .13196 49.039 10.967)" display="inline" stroke-linecap="round" stroke-linejoin="round" stroke-width=".79918">
+        <text transform="translate(2.2477e-6)" x="59.217762" y="44.2271" display="inline" fill="#000000" font-family="'Comic Sans MS'" font-size="16.916px" stroke="none" style="font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal" xml:space="preserve"><tspan x="59.217762" y="44.2271">+4</tspan></text>
+        <path d="m92.425 46.255 14.136-10.14.52917-7.276-7.276.59531-10.257 13.988z" fill="#dbe2e3" stroke="#000"/>
+        <path d="m91.055 44.863 11.669-11.79" fill="none" stroke="#000"/>
+        <path d="m87.643 41.606 6.6807 6.5484-1.531 1.4609-6.671-6.6203z" fill="#ffe680" stroke="#000"/>
+        <path d="m90.82 47.724-3.7997 3.7182s.09445-1.1363-.74698-2.0074c-.71036-.73544-2.0699-.48675-2.0699-.48675l3.9344-3.8953z" fill="#c87137" stroke="#000"/>
+        <path d="m86.445 46.714 2.6659 2.7361" fill="none" stroke="#000"/>
+        <path d="m83.04 52.838c.76532.82503 2.3859.84479 3.2097.07818.98709-.91852.99278-2.5646.04677-3.4893-.69392-.67833-2.554-.66151-3.2846.12462-.66706.71775-1.0925 1.7966.02809 3.2865z" fill="#ffe680" stroke="#000"/>
+        <path d="m91.744 26.987.06615 7.6729" fill="none" stroke="#000"/>
+        <path d="m101.07 44.119h7.8052" fill="none" stroke="#000"/>
+        <path d="m109.47 36.843 2.6458-.13229" fill="none" stroke="#000"/>
+        <path d="m109.14 26.723.99219-1.1245" fill="none" stroke="#000"/>
+        <path d="m99.153 23.482-.06615 2.8443" fill="none" stroke="#000"/>
+      </g>
+      <g transform="translate(-14.6 -27.618)">
+        <path d="m85.161 41.532 1.5949.78028.52305-1.1318.48017 1.149 1.3719-.72026-.79743 1.4148 1.2862.24866-1.1061.65166.60022.59164-.61737-.06002.42873 1.2605-1.0375-.64309-.58307 1.0718-.68596-1.0804-.92605.41158.35156-1.089-1.2605-.5059.9775-.48875-.72884-.52305.89175-.23151z" fill="#fd5" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width=".10546"/>
+        <path d="m87.013 43.101.22294-.24009.19721.49732.57449-.41158-.25723.56592.5059.12004-.32452.13184.09301.25402-.28984-.01632.24697.53079-.66024-.54877-.18006.58307-.10411-.48693-.38951.29175.19351-.52508-.58307-.05145.48875-.26581-.2422-.25005.211-.0074-.30321-.51424z" fill="#ff2a2a" stroke="none"/>
+        <text x="81.568726" y="44.380566" display="inline" fill="#000000" font-family="'Comic Sans MS'" font-size="2.2322px" stroke="none" stroke-linecap="round" stroke-linejoin="round" stroke-width=".10546" style="font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal" xml:space="preserve"><tspan x="81.568726" y="44.380566" stroke-width=".10546">+4</tspan></text>
+      </g>
+      <text x="54.262611" y="2.4634027" fill="#800000" font-family="'MV Boli'" font-size="2.2323px" stroke="#800000" stroke-linecap="round" stroke-linejoin="round" stroke-width=".10546" style="font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal" xml:space="preserve"><tspan x="54.262611" y="2.4634027" stroke-width=".10546">Hinterhältiger Angriff</tspan></text>
+    </g>
+  </g>
+  <g>
+    <rect x="3" y="3" width="59" height="91" ry="5" display="none" fill="none" stroke="#f0f" stroke-dasharray="0.2, 0.6" stroke-linecap="round" stroke-opacity=".61364" stroke-width=".2"/>
+  </g>
+</svg>

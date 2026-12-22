@@ -48,21 +48,89 @@ try
         Check(rejected, "Invalid configuration was accepted");
     }
     using var json = JsonDocument.Parse(File.ReadAllText("data/card_configuration.json"));
+    var batches = new List<CardBatch>();
     foreach (var deck in json.RootElement.GetProperty("configurations").EnumerateArray())
     {
         var configuration = JsonSerializer.Deserialize<CardConfiguration>(deck,
             new JsonSerializerOptions { PropertyNameCaseInsensitive = true })!;
-        CardBatch.Prepare(configuration, true, true);
+        var batch = CardBatch.Prepare(configuration, true, true);
+        batches.Add(batch);
+        if (configuration.FillerGroups != null)
+        {
+            Check(batch.IsFiller && batch.Cards.Count == configuration.FillerGroups.Count / 2
+                && batch.MeinspielCards.Count == 0, "Filler cards excluded from regular order counts");
+            string path = Path.Combine("templates", configuration.Template);
+            foreach (string name in configuration.FillerGroups)
+            {
+                var variant = new SvgCardRenderer(path, variantGroups: configuration.FillerGroups, visibleVariant: name);
+                var variantSvg = XDocument.Parse(variant.BuildFilledSvg(new Dictionary<string, string>()));
+                foreach (string candidate in configuration.FillerGroups)
+                {
+                    var element = variantSvg.Descendants().Single(e => e.Name.LocalName == "g"
+                        && ((string?)e.Attribute("data-field") ?? (string?)e.Attribute("id")) == candidate);
+                    Check(((string?)element.Attribute("display") != "none") == (candidate == name), "Exactly one action motif visible");
+                    if (candidate == name)
+                        Check((string?)element.Parent!.Attribute("display") != "none", "Active motif background visible");
+                }
+            }
+            if (configuration.Template == "action_template.svg")
+                foreach (var row in batch.Cards)
+                    Check(!batch.RenderFront(row, 130, 194).SequenceEqual(batch.RenderBack(row, 130, 194)), "Different action motifs on both sides");
+            if (configuration.Template == "Card_Blank_Large.svg")
+                Check(Math.Abs(batch.CardSizePt.Width * 25.4 / 72 - 126) < .001
+                    && Math.Abs(batch.CardSizePt.Height * 25.4 / 72 - 76) < .001,
+                    "Large filler template has the character-card dimensions");
+            continue;
+        }
         if (configuration.CardSets != null) continue;
         var cardRenderer = new SvgCardRenderer(Path.Combine("templates", deck.GetProperty("template").GetString()!), fields: configuration.Fields);
         string csvPath = Path.Combine("data", deck.GetProperty("data").GetString()!);
         string header = File.ReadLines(csvPath).First();
         var rows = new CsvReaderService().Read(csvPath, header.Count(c => c == ';') > header.Count(c => c == ',') ? ';' : ',');
+        if (configuration.Backcard == "npc_card_back_sprades.svg")
+        {
+            var backRenderer = new SvgCardRenderer(Path.Combine("templates", configuration.Backcard), fields: configuration.Fields);
+            foreach (var row in rows)
+            {
+                string mobType = row["mob_type"].Trim();
+                var backSvg = XDocument.Parse(backRenderer.BuildFilledSvg(row));
+                var mobGroup = backSvg.Descendants().Single(e => (string?)e.Attribute("data-field") == "mob_type");
+                var visibleMotifs = mobGroup.Elements()
+                    .Where(e => e.Attribute("data-field") != null && (string?)e.Attribute("display") != "none")
+                    .Select(e => (string)e.Attribute("data-field")!);
+                Check(visibleMotifs.SequenceEqual(mobType.Length == 0 ? [] : new[] { mobType }), $"Correct back motif for '{mobType}'");
+                Check(((string?)mobGroup.Attribute("display") != "none") == (mobType.Length > 0), "Mob group hidden when no motif is selected");
+            }
+        }
         foreach (var row in rows)
         {
             if (row.TryGetValue("portraet_datei", out var portrait)) row["portraet_datei"] = Path.Combine("data", portrait);
             XDocument.Parse(cardRenderer.BuildFilledSvg(row));
         }
+    }
+    var orderGroups = CardBatch.GroupBySize(batches);
+    Check(orderGroups.Count == 2, "Current configuration has two card sizes");
+    Check(orderGroups.Sum(group => group.MeinspielCards.Count) == batches.Sum(batch => batch.MeinspielCards.Count), "Order grouping preserves all cards");
+    var fillers = batches.Where(batch => batch.IsFiller).ToList();
+    Check(fillers.Count == 2, "Separate filler templates for both formats");
+    foreach (var group in orderGroups)
+    {
+        var filler = fillers.Single(group.HasSameSize);
+        var orders = MeinspielOrderPlanner.Plan(group.MeinspielCards.Count);
+        Console.WriteLine(FormattableString.Invariant($"Order plan {group.CardSizePt.Width * 25.4 / 72:0.###} x {group.CardSizePt.Height * 25.4 / 72:0.###} mm: {group.MeinspielCards.Count} cards -> {string.Join(" + ", orders)} ({orders.Sum() - group.MeinspielCards.Count} blank)"));
+        var padding = new List<Dictionary<string, string>>();
+        group.PadWithBlankCards(padding, 4, filler);
+        Check(padding.Select(row => row["name"]).SequenceEqual(Enumerable.Range(0, 4)
+            .Select(i => filler.Cards[i % filler.Cards.Count]["name"])), "Filler pairs rotate in order");
+        var following = new List<Dictionary<string, string>>();
+        group.PadWithBlankCards(following, 1, filler);
+        Check(following[0]["name"] == filler.Cards[4 % filler.Cards.Count]["name"], "Filler sequence continues across order sets");
+        Check(group.RenderFront(padding[0], 130, 194).SequenceEqual(filler.RenderFront(filler.Cards[0], 130, 194))
+            && group.RenderBack(padding[0], 130, 194).SequenceEqual(filler.RenderBack(filler.Cards[0], 130, 194)), "Filler front and back preserved");
+        bool rejected = false;
+        try { group.PadWithBlankCards([], 1, fillers.Single(candidate => !group.HasSameSize(candidate))); }
+        catch (InvalidOperationException) { rejected = true; }
+        Check(rejected, "Filler from another format rejected");
     }
     BatchChecks.Run();
     CharacterChecks.Run();

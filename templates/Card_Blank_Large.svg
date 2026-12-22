@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+     width="126mm" height="76mm" viewBox="0 0 126 76">
+  <rect width="126" height="76" fill="#ffffff"/>
+  <g id="front" inkscape:label="Vorderseite"/>
+  <g id="back" inkscape:label="Rückseite" style="display:none"/>
+</svg>
