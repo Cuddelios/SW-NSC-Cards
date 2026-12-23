@@ -96,7 +96,9 @@ dotnet run --project tests/GeneratorChecks.csproj
 Beim Start stehen zwei Druckarten zur Auswahl:
 
 1. **DIN A4 Druck**: Eine Konfiguration auswählen. Der Generator erstellt beide A4-Duplexvarianten und optional CMYK-PDFs. Bei `singleCardPages: true` entsteht zusätzlich das Einzelkarten-PDF.
-2. **Meine Spielkarten Druck (meinspiel.de)**: Alle Konfigurationen werden geladen, nach SVG-Dokumentgröße gruppiert und automatisch auf Bestellsets mit 110, 56 oder 33 Karten verteilt. Die Verteilung minimiert zuerst die Anzahl der Bestellsets und danach die freien Kartenplätze. Freie Plätze am Ende der Ausgabe werden mit doppelseitigen Aktionskarten gefüllt.
+2. **Meine Spielkarten Druck (meinspiel.de)**: Aktivierte Konfigurationen werden geladen, nach SVG-Dokumentgröße gruppiert und automatisch auf Bestellsets mit 110, 56 oder 33 Karten verteilt. Die Verteilung minimiert zuerst die Anzahl der Bestellsets und danach die freien Kartenplätze. Beim Start des Exports wird abgefragt, ob Titelkarten enthalten sein sollen. Freie Plätze am Ende der Ausgabe werden mit doppelseitigen Aktionskarten gefüllt.
+
+Mit `useInMeinspiel: false` kann jede Konfiguration (auch eine Leerkarten-Konfiguration) vom MeinSpiel-Export ausgeschlossen werden. Standardmäßig gilt `true`. Die Konfiguration bleibt für den DIN-A4-Druck verfügbar.
 
 Die Sonderkonfiguration **Aktionskarten (Leerkarten)** verwendet `templates/action_template.svg`.
 `fillerGroups` legt die Reihenfolge der SVG-Gruppen anhand ihrer `data-field`-Attribute fest. Gruppen ohne `data-field` werden über ihre `id` gefunden. Je zwei aufeinanderfolgende Gruppen
@@ -112,11 +114,11 @@ je drei Karten gedruckt. Diese Wiederholung gilt nur für den A4-Druck.
 
 Jedes Bestellset enthält ein Vorderseiten- und ein Rückseiten-PDF mit identischer Seitenzahl und Reihenfolge. Die Dateinamen enthalten die Dokumentgröße in Millimetern, die Setnummer und die Bestellgröße. Jeder Lauf erhält einen eigenen Unterordner `output/meinspiel_<Zeitstempel>`. Die CMYK-Konvertierung wird für jedes PDF versucht.
 
-Die Kartenzahl ergibt sich aus den CSV-Kopien gemäß `countField` (Standard `count`) einschließlich einer Titelkarte pro Satz mit `titlecard`. Titelkarten stehen unmittelbar vor ihrem Satz und sind im Bestelldruck enthalten. Ein `count` von 0 überspringt die betreffende Datenkarte. Die Konfigurationsreihenfolge bleibt innerhalb einer Kartengröße erhalten.
+Die Kartenzahl ergibt sich aus den CSV-Kopien gemäß `countField` (Standard `count`). Bei Export mit Titelkarten wird vor jedem Satz mit `titlecard` eine Titelkarte eingefügt und bei der Bestellplanung mitgezählt. Ein `count` von 0 überspringt die betreffende Datenkarte. Die Konfigurationsreihenfolge bleibt innerhalb einer Kartengröße erhalten.
 
 Eine Konfiguration kann weiterhin mehrere Kartensätze über `cardSets` definieren. Jeder Satz hat eigene `data`, `template`, `backcard`, optional `titlecard`, `countField` und `fields`. Alle Vorlagen eines solchen Eintrags müssen dieselbe Größe haben. Verschachtelte `cardSets` sind nicht erlaubt.
 
-`meinspielCardCount` ist eine optionale Sollzahl für die tatsächlichen Karten einer Konfiguration einschließlich der Titelkarten, vor dem Auffüllen. `expectedCardCount` prüft die Anzahl der Datenkarten in beiden Druckarten. Alle Konfigurationen für den Bestelldruck werden vor dem ersten Schreiben geprüft.
+`meinspielCardCount` ist eine optionale Sollzahl für die Karten einer Konfiguration einschließlich der konfigurierten Titelkarten, vor dem Auffüllen. Sie gilt auch beim Export ohne Titelkarten als Referenz für die Vollständigkeitsprüfung. `expectedCardCount` prüft die Anzahl der Datenkarten in beiden Druckarten. Alle aktivierten Konfigurationen für den Bestelldruck werden vor dem ersten Schreiben geprüft.
 
 ## Beispiel-Daten als Tabelle
 

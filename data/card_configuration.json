@@ -2,6 +2,7 @@
   "configurations": [
     {
       "name": "Loot Cards",
+      "useInMeinspiel": true,
       "template": "loot_template.svg",
       "backcard": "npc_card_back_diamonds.svg",
       "titlecard": "title_loot.svg",
@@ -40,6 +41,7 @@
     },
     {
       "name": "Barrier Cards",
+      "useInMeinspiel": true,
       "template": "barriers_template.svg",
       "backcard": "npc_card_back_clubs.svg",
       "titlecard": "title_barriers.svg",
@@ -85,6 +87,7 @@
     },
     {
       "name": "Enemy Cards",
+      "useInMeinspiel": true,
       "template": "npc_template_enemy.svg",
       "backcard": "npc_card_back_sprades.svg",
       "titlecard": "title_enemies.svg",
@@ -128,6 +131,7 @@
     },
     {
       "name": "Wildcard Enemy Cards",
+      "useInMeinspiel": true,
       "template": "npc_template_enemy.svg",
       "backcard": "npc_card_back_sprades_wc.svg",
       "titlecard": "title_enemies_wc.svg",
@@ -171,6 +175,7 @@
     },
     {
       "name": "Demon Cards",
+      "useInMeinspiel": false,
       "template": "npc_template_enemy.svg",
       "backcard": "npc_card_back_sprades.svg",
       "titlecard": "title_enemies_wc.svg",
@@ -214,6 +219,7 @@
     },
     {
       "name": "Encounter Cards",
+      "useInMeinspiel": true,
       "template": "npc_template_enemy.svg",
       "backcard": "npc_card_back_hearts.svg",
       "titlecard": "title_encounters.svg",
@@ -254,6 +260,7 @@
     },
     {
       "name": "GnM Charaktere (24 Karten)",
+      "useInMeinspiel": true,
       "template": "Charakter_Vorlage_vorne.svg",
       "backcard": "Charakter_Vorlage_rueck.svg",
       "data": "GnM_Charaktere.csv",
@@ -290,6 +297,7 @@
     },
     {
       "name": "Aktionskarten (Leerkarten)",
+      "useInMeinspiel": true,
       "template": "action_template.svg",
       "output": "action_cards",
       "a4RepeatRows": 2,
@@ -304,6 +312,7 @@
     },
     {
       "name": "Leerkarten 126 x 76 mm",
+      "useInMeinspiel": true,
       "template": "Card_Blank_Large.svg",
       "output": "blank_cards_large",
       "fillerGroups": [

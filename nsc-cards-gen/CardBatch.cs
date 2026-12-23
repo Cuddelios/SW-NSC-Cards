@@ -13,6 +13,7 @@ public sealed class CardConfiguration
     public string Data { get; set; } = string.Empty;
     public string Output { get; set; } = string.Empty;
     public List<CardConfiguration>? CardSets { get; set; }
+    public bool UseInMeinspiel { get; set; } = true;
     public int? MeinspielCardCount { get; set; }
     public int? ExpectedCardCount { get; set; }
     public bool SingleCardPages { get; set; }
@@ -87,7 +88,7 @@ public sealed class CardBatch
         return png.ToArray();
     }
 
-    public static CardBatch Prepare(CardConfiguration configuration, bool useConfigurationDirectories, bool exportMeinspiel)
+    public static CardBatch Prepare(CardConfiguration configuration, bool useConfigurationDirectories, bool exportMeinspiel, bool includeTitlecards = true)
     {
         if (configuration.FillerGroups != null)
             return PrepareFiller(configuration, useConfigurationDirectories);
@@ -101,6 +102,7 @@ public sealed class CardBatch
             throw new InvalidOperationException($"'{configuration.Name}': cardSets darf nicht mit einzelnen CSV-/Vorlagenangaben kombiniert werden.");
         var batch = new CardBatch();
         var counts = new List<string>();
+        int omittedTitlecards = 0;
         foreach (var set in configuration.CardSets ?? [configuration])
         {
             if (set == null || (configuration.CardSets != null && (set.CardSets != null || set.MeinspielCardCount != null)))
@@ -122,7 +124,8 @@ public sealed class CardBatch
             CheckSize(front);
             CheckSize(back);
             int countBefore = batch.MeinspielCards.Count;
-            if (!string.IsNullOrWhiteSpace(set.Titlecard))
+            bool hasTitlecard = !string.IsNullOrWhiteSpace(set.Titlecard);
+            if (hasTitlecard && includeTitlecards)
             {
                 var title = new SvgCardRenderer(Resolve("templates", set.Titlecard), fields: fields);
                 CheckSize(title);
@@ -130,6 +133,8 @@ public sealed class CardBatch
                 batch.MeinspielCards.Add(row);
                 batch.renderers.Add(row, (title, back));
             }
+            else if (hasTitlecard)
+                omittedTitlecards++;
             string csvPath = Resolve("data", set.Data);
             string header = File.ReadLines(csvPath).FirstOrDefault() ?? "";
             char delimiter = header.Count(c => c == ';') > header.Count(c => c == ',') ? ';' : ',';
@@ -149,12 +154,13 @@ public sealed class CardBatch
                     batch.MeinspielCards.Add(row);
                 }
             }
-            counts.Add($"{set.Name}: {batch.MeinspielCards.Count - countBefore}");
+            counts.Add($"{set.Name}: {batch.MeinspielCards.Count - countBefore + (hasTitlecard && !includeTitlecards ? 1 : 0)}");
         }
         if (configuration.ExpectedCardCount is int expectedCards && (expectedCards <= 0 || batch.Cards.Count != expectedCards))
             throw new InvalidOperationException($"Kartenanzahl für '{configuration.Name}': erwartet {expectedCards}, tatsächlich {batch.Cards.Count}.");
-        if (exportMeinspiel && configuration.MeinspielCardCount is int expected && batch.MeinspielCards.Count != expected)
-            throw new InvalidOperationException($"MeinSpiel-Kartenanzahl für '{configuration.Name}' stimmt nicht: erwartet {expected}, tatsächlich {batch.MeinspielCards.Count} (inklusive Titelkarten; {string.Join(", ", counts)}). Es wurden keine PDFs erzeugt.");
+        int countIncludingTitles = batch.MeinspielCards.Count + omittedTitlecards;
+        if (exportMeinspiel && configuration.MeinspielCardCount is int expected && countIncludingTitles != expected)
+            throw new InvalidOperationException($"MeinSpiel-Kartenanzahl für '{configuration.Name}' stimmt nicht: erwartet {expected}, tatsächlich {countIncludingTitles} (inklusive Titelkarten; {string.Join(", ", counts)}). Es wurden keine PDFs erzeugt.");
         return batch;
     }
 

@@ -17,6 +17,7 @@ internal class Program
     private static void Run(string[] args)
     {
         bool createMeinspielOutput = SelectPrintMode();
+        bool includeTitlecards = !createMeinspielOutput || SelectContinue("Sollen Titelkarten im MeinSpiel-Export enthalten sein?");
         List<CardConfiguration> selectedConfigurations;
 
         if (args.Length == 0)
@@ -65,6 +66,9 @@ internal class Program
                         FieldConfiguration.Merge(defaults!.Fields, configuration.Fields), matchingSet.Fields);
                     selectedConfigurations[0].CountField = matchingSet.CountField;
                     selectedConfigurations[0].SingleCardPages = configuration.SingleCardPages;
+                    selectedConfigurations[0].UseInMeinspiel = configuration.UseInMeinspiel;
+                    if (createMeinspielOutput && !string.IsNullOrWhiteSpace(matchingSet.Titlecard))
+                        selectedConfigurations[0].Titlecard = Path.Combine("templates", matchingSet.Titlecard);
                     if (configuration.CardSets == null)
                     {
                         selectedConfigurations[0].ExpectedCardCount = configuration.ExpectedCardCount;
@@ -84,7 +88,13 @@ internal class Program
         }
 
         var createCmykPdfs = createMeinspielOutput || SelectContinue("Sollen die PDF-Dateien als cmyk erzeugt werden?");
-        var batches = selectedConfigurations.Select(configuration => CardBatch.Prepare(configuration, args.Length == 0, createMeinspielOutput)).ToList();
+        if (createMeinspielOutput)
+        {
+            selectedConfigurations = selectedConfigurations.Where(configuration => configuration.UseInMeinspiel).ToList();
+            if (!selectedConfigurations.Any(configuration => configuration.FillerGroups == null))
+                throw new InvalidOperationException("Keine Karten-Konfiguration für den MeinSpiel-Export aktiviert.");
+        }
+        var batches = selectedConfigurations.Select(configuration => CardBatch.Prepare(configuration, args.Length == 0, createMeinspielOutput, includeTitlecards)).ToList();
         if (createMeinspielOutput)
         {
             GenerateMeinspielOrders(batches);
@@ -326,6 +336,9 @@ internal class Program
             {
                 throw new InvalidOperationException($"Keine Karten-Konfigurationen in {fullConfigurationPath} gefunden.");
             }
+
+            if (all)
+                configurations = configurations.Where(configuration => configuration.UseInMeinspiel).ToList();
 
             foreach (var configuration in configurations)
             {

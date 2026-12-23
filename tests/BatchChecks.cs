@@ -29,6 +29,8 @@ static class BatchChecks
             var batch = CardBatch.Prepare(config, false, true);
             Check(batch.Cards.Count == 3 && batch.MeinspielCards.Count == 4, "Copies and title count");
             Check(batch.MeinspielCards.Select(r => r["name"]).SequenceEqual(new[] { "Titelkarte", "A", "A", "B" }), "Combined order");
+            var withoutTitles = CardBatch.Prepare(config, false, true, includeTitlecards: false);
+            Check(withoutTitles.MeinspielCards.Select(r => r["name"]).SequenceEqual(new[] { "A", "A", "B" }), "Optional title cards excluded from order");
             SKColor Color(byte[] png) { using var bitmap = SKBitmap.Decode(png); return bitmap.GetPixel(5, 5); }
             Check(Color(batch.RenderFront(batch.MeinspielCards[0], 10, 10)) == SKColors.Lime, "Title renderer");
             Check(Color(batch.RenderFront(batch.Cards[0], 10, 10)) == SKColors.Red, "First front");
@@ -94,7 +96,8 @@ static class BatchChecks
                 config.MeinspielCardCount = 5;
                 var single = config.CardSets[0];
                 single.Output = "valid";
-                File.WriteAllText(configurationPath, System.Text.Json.JsonSerializer.Serialize(new { configurations = new[] { single, config } }));
+                var disabled = new CardConfiguration { Name = "Disabled", UseInMeinspiel = false };
+                File.WriteAllText(configurationPath, System.Text.Json.JsonSerializer.Serialize(new { configurations = new[] { disabled, single, config } }));
                 var start = new System.Diagnostics.ProcessStartInfo("dotnet")
                 {
                     WorkingDirectory = work, RedirectStandardInput = true,
@@ -108,6 +111,7 @@ static class BatchChecks
                 var stdout = process.StandardOutput.ReadToEndAsync();
                 var stderr = process.StandardError.ReadToEndAsync();
                 process.StandardInput.WriteLine("2");
+                process.StandardInput.WriteLine("n");
                 process.StandardInput.Close();
                 if (!process.WaitForExit(20000)) { process.Kill(true); throw new Exception("CLI preflight timed out"); }
                 Check(process.ExitCode == 1 && stderr.Result.Contains("erwartet 5,") && stderr.Result.Contains("First: 3, Second: 1"), "CLI count error: " + stderr.Result + stdout.Result);
