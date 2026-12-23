@@ -17,6 +17,7 @@ public sealed class CardConfiguration
     public int? MeinspielCardCount { get; set; }
     public int? ExpectedCardCount { get; set; }
     public bool SingleCardPages { get; set; }
+    public bool PrintPortrait { get; set; }
     public List<string>? FillerGroups { get; set; }
     public int? A4RepeatRows { get; set; }
 }
@@ -112,8 +113,9 @@ public sealed class CardBatch
 
             string Resolve(string directory, string path) => useConfigurationDirectories ? Path.Combine(directory, path) : path;
             var fields = FieldConfiguration.Merge(configuration.Fields, set.Fields);
-            var front = new SvgCardRenderer(Resolve("templates", set.Template), fields: fields);
-            var back = new SvgCardRenderer(Resolve("templates", set.Backcard), fields: fields);
+            bool printPortrait = configuration.PrintPortrait || set.PrintPortrait;
+            var front = new SvgCardRenderer(Resolve("templates", set.Template), fields: fields, printPortrait: printPortrait);
+            var back = new SvgCardRenderer(Resolve("templates", set.Backcard), fields: fields, printPortrait: printPortrait);
             void CheckSize(SvgCardRenderer renderer)
             {
                 var size = renderer.SizePt;
@@ -127,7 +129,7 @@ public sealed class CardBatch
             bool hasTitlecard = !string.IsNullOrWhiteSpace(set.Titlecard);
             if (hasTitlecard && includeTitlecards)
             {
-                var title = new SvgCardRenderer(Resolve("templates", set.Titlecard), fields: fields);
+                var title = new SvgCardRenderer(Resolve("templates", set.Titlecard), fields: fields, printPortrait: printPortrait);
                 CheckSize(title);
                 var row = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase) { ["name"] = "Titelkarte" };
                 batch.MeinspielCards.Add(row);

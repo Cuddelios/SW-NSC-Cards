@@ -24,12 +24,13 @@ public sealed partial class SvgCardRenderer
     private readonly string? templateGroupId;
     private readonly string? templateViewBox;
     private readonly bool centerContent;
+    private readonly bool rotateToPortrait;
 
     public SvgCardRenderer(
         string svgTemplatePath,
         string? templateGroupId = null,
         string? templateViewBox = null, IReadOnlyDictionary<string, FieldConfiguration>? fields = null,
-        IReadOnlyList<string>? variantGroups = null, string? visibleVariant = null)
+        IReadOnlyList<string>? variantGroups = null, string? visibleVariant = null, bool printPortrait = false)
     {
         if (string.IsNullOrWhiteSpace(svgTemplatePath))
         {
@@ -56,6 +57,11 @@ public sealed partial class SvgCardRenderer
         }
 
         EnsureTemplateExists();
+        if (printPortrait)
+        {
+            var size = SizePt;
+            rotateToPortrait = size.Width > size.Height;
+        }
     }
 
     public byte[] RenderCardAsPng(
@@ -81,7 +87,7 @@ public sealed partial class SvgCardRenderer
 //        Console.WriteLine($"Creating SVG of {(values.TryGetValue("name", out var name) || values.TryGetValue("name_short", out name) ? name : "<unknown>")}");
 
         string svgContent = BuildFilledSvg(values);
-        return RenderSvgToPng(svgContent, targetWidthPx, targetHeightPx, centerContent);
+        return RenderSvgToPng(svgContent, targetWidthPx, targetHeightPx, centerContent, rotateToPortrait);
     }
 
     private void SelectVariant(IReadOnlyList<string> variantGroups, string? visibleVariant)
@@ -352,7 +358,7 @@ public sealed partial class SvgCardRenderer
         }
 
         List<XElement> existingTspans = element.Elements(SvgNs + "tspan").ToList();
-        if (existingTspans.Count > 1)
+        if (existingTspans.Count > 1 && element.Attribute("data-line-height") == null)
         {
             string[] parts = SplitTextParts(value);
 
@@ -738,7 +744,7 @@ public sealed partial class SvgCardRenderer
 
     private sealed record SkillEntry(string Label, string? Dice);
 
-    private static byte[] RenderSvgToPng(string svgContent, int widthPx, int heightPx, bool centerContent)
+    private static byte[] RenderSvgToPng(string svgContent, int widthPx, int heightPx, bool centerContent, bool rotateToPortrait)
     {
         var svg = new SKSvg();
 
@@ -756,16 +762,23 @@ public sealed partial class SvgCardRenderer
             throw new InvalidOperationException("SVG has invalid bounds.");
         }
 
-        float scaleX = widthPx / bounds.Width;
-        float scaleY = heightPx / bounds.Height;
+        int contentWidth = rotateToPortrait ? heightPx : widthPx;
+        int contentHeight = rotateToPortrait ? widthPx : heightPx;
+        float scaleX = contentWidth / bounds.Width;
+        float scaleY = contentHeight / bounds.Height;
         float scale = Math.Min(scaleX, scaleY);
 
         using var bitmap = new SKBitmap(widthPx, heightPx);
         using var canvas = new SKCanvas(bitmap);
 
         canvas.Clear(SKColors.White);
+        if (rotateToPortrait)
+        {
+            canvas.Translate(widthPx, 0);
+            canvas.RotateDegrees(90);
+        }
         if (centerContent)
-            canvas.Translate((widthPx - bounds.Width * scale) / 2, (heightPx - bounds.Height * scale) / 2);
+            canvas.Translate((contentWidth - bounds.Width * scale) / 2, (contentHeight - bounds.Height * scale) / 2);
         canvas.Scale(scale);
         canvas.Translate(-bounds.Left, -bounds.Top);
         canvas.DrawPicture(picture);

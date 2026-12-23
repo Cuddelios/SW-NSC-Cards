@@ -259,6 +259,80 @@
       }
     },
     {
+      "name": "Main Quest Cards",
+      "useInMeinspiel": true,
+      "template": "main_quest_template.svg",
+      "backcard": "main_quests_card_back.svg",
+      "data": "main_quest_settings.csv",
+      "output": "main_quest_cards",
+      "printPortrait": true,
+      "fields": {
+        "titel": {
+          "type": "text",
+          "source": "title"
+        },
+        "description": {
+          "type": "text",
+          "source": "quest",
+          "wrapLength": 55,
+          "lineHeight": 3.6
+        },
+        "result": {
+          "type": "text",
+          "source": "reward",
+          "wrapLength": 48,
+          "lineHeight": 3.2,
+          "offsetY": -1.5
+        },
+        "color": {
+          "type": "selection",
+          "source": "cardtype"
+        }
+      }
+    },
+    {
+      "name": "Quest Cards",
+      "useInMeinspiel": true,
+      "template": "quest_template.svg",
+      "backcard": "quests_card_back.svg",
+      "data": "quest_settings.csv",
+      "output": "quest_cards",
+      "fields": {
+        "titel": {
+          "type": "text",
+          "source": "title",
+          "wrapLength": 25,
+          "lineHeight": 4
+        },
+        "description": {
+          "type": "text",
+          "wrapLength": 32,
+          "lineHeight": 3.4
+        },
+        "black_quest": {
+          "type": "text",
+          "wrapLength": 24,
+          "lineHeight": 3.2
+        },
+        "red_quest": {
+          "type": "text",
+          "wrapLength": 24,
+          "lineHeight": 3.2
+        },
+        "rp_quest": {
+          "type": "text",
+          "wrapLength": 24,
+          "lineHeight": 3.2
+        },
+        "black_reward": { "type": "selection", "defaultValue": "" },
+        "black_reward_2": { "type": "selection", "defaultValue": "" },
+        "red_reward": { "type": "selection", "defaultValue": "" },
+        "red_reward_2": { "type": "selection", "defaultValue": "" },
+        "rp_reward": { "type": "selection", "defaultValue": "" },
+        "rp_reward_2": { "type": "selection", "defaultValue": "" }
+      }
+    },
+    {
       "name": "GnM Charaktere (24 Karten)",
       "useInMeinspiel": true,
       "template": "Charakter_Vorlage_vorne.svg",

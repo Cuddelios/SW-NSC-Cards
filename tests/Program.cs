@@ -105,7 +105,24 @@ try
         foreach (var row in rows)
         {
             if (row.TryGetValue("portraet_datei", out var portrait)) row["portraet_datei"] = Path.Combine("data", portrait);
-            XDocument.Parse(cardRenderer.BuildFilledSvg(row));
+            var filledSvg = XDocument.Parse(cardRenderer.BuildFilledSvg(row));
+            if (configuration.Template is "main_quest_template.svg" or "quest_template.svg")
+            {
+                foreach (var (field, rule) in configuration.Fields.Where(pair => pair.Value.Type == "text"))
+                {
+                    var element = filledSvg.Descendants().Single(e => (string?)e.Attribute("data-field") == field);
+                    string actual = element.HasElements ? string.Join(" ", element.Elements().Select(span => span.Value)) : element.Value;
+                    Check(actual == row[rule.Source ?? field], $"Quest text preserved in {field}");
+                }
+            }
+        }
+        if (configuration.Template is "main_quest_template.svg" or "quest_template.svg")
+        {
+            Check(Math.Abs(batch.CardSizePt.Width * 25.4 / 72 - 65) < .001
+                && Math.Abs(batch.CardSizePt.Height * 25.4 / 72 - 97) < .001, "Quest portrait print format");
+            using var front = SkiaSharp.SKBitmap.Decode(batch.RenderFront(batch.Cards[0], 260, 388));
+            using var back = SkiaSharp.SKBitmap.Decode(batch.RenderBack(batch.Cards[0], 260, 388));
+            Check(front.Width == 260 && front.Height == 388 && back.Width == 260 && back.Height == 388, "Quest front and back render at portrait dimensions");
         }
     }
     var orderGroups = CardBatch.GroupBySize(batches);

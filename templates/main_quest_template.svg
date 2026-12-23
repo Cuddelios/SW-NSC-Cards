@@ -1,0 +1,31 @@
+<svg width="97mm" height="65mm" version="1.1" viewBox="0 0 97 65" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <title>Hauptziele</title>
+  <g stroke-linecap="round">
+    <rect x="-1.6128e-8" y="43" width="97" height="22" display="none" fill="#00d400" stroke-width=".12598"/>
+    <rect x="7" y="47" width="83" height="11" rx="2" ry="2.2" fill="#aef" stroke-width=".088755"/>
+  </g>
+  <g data-field="Beschreibung">
+    <rect x="-4.7698e-6" y=".19584" width="97.015" height="16" fill="#e2e3db" stroke-linecap="round" stroke-width=".11928" data-field="title-background"/>
+    <text x="49.114693" y="20.716135" fill="#164450" font-family="'MV Boli'" font-size="3.175px" stroke-linecap="round" stroke-width=".1" text-anchor="middle" style="font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal" data-field="description" xml:space="preserve"><tspan x="49.114693" y="20.716135">Unter einem Wohnblock verschwinden Menschen, </tspan><tspan x="49.114693" y="24.684885">während Nachbarn Kratzen in den Wänden und </tspan><tspan x="49.114693" y="28.653635">Stimmen aus den Rohren hören. Die Spuren deuten </tspan><tspan x="49.114693" y="32.622383">auf eine Kreatur hin, die sich im Verborgenen nährt </tspan><tspan x="49.114693" y="36.591133">und wächst. Findet den Raum, in dem sie nistet, </tspan><tspan x="49.114693" y="40.559883">bevor sie den gesamten Block in Gefahr bringt.</tspan></text>
+    <text transform="translate(42.25 4.6302)" x="6.8279176" y="46.93396" fill="#000000" font-family="'MV Boli'" font-size="3.175px" stroke-linecap="round" stroke-width=".1" text-anchor="middle" style="font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal" data-field="result" xml:space="preserve"><tspan x="6.8279181" y="46.93396">Die Bewohner helfen den Drachen künftig und der </tspan><tspan x="6.827919" y="50.90271">Wohnblock wird wieder zu einem sicheren Ort.</tspan></text>
+    <text x="48.207512" y="12.511163" fill="#333333" font-family="'MV Boli'" font-size="4.2333px" stroke="#4d4d4d" stroke-linecap="round" stroke-width=".1" text-anchor="middle" style="font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal" data-field="titel" xml:space="preserve"><tspan x="48.207512" y="12.511163">Der Dämon unter Block 17</tspan></text>
+    <g data-field="color">
+      <g display="none" fill="#f00" data-field="Karo">
+        <path d="m12.507 15.436c.58751-1.8362 1.8804-3.3726 2.9816-4.3948-.99543-.84531-2.392-2.4696-2.9796-4.1616-.80224 1.6672-1.9649 3.3906-3.1456 4.2362 1.1801.93209 2.5153 2.4578 3.1436 4.3201z" display="inline"/>
+        <path d="m86.752 15.436c.58751-1.8362 1.8804-3.3726 2.9816-4.3948-.99543-.84531-2.392-2.4696-2.9796-4.1616-.80224 1.6672-1.9649 3.3906-3.1456 4.2362 1.1801.93209 2.5153 2.4578 3.1436 4.3201z" display="inline"/>
+      </g>
+      <g transform="translate(-1.0485)" data-field="Pik">
+        <path d="m11.195 14.81c.52917-.55341.89894-1.487.92915-2.4997 0 0-1.3756 1.8181-2.5457.18886-1.1701-1.6293 2.8097-4.9949 2.8097-4.9949s4.1833 3.7457 2.831 5.124c-1.3523 1.3783-2.5171-.32489-2.5171-.32489.02922.97271.29672 1.9878.75557 2.5031z"/>
+        <path d="m85.44 14.81c.52917-.55341.89894-1.487.92915-2.4997 0 0-1.3756 1.8181-2.5457.18886-1.1701-1.6293 2.8097-4.9949 2.8097-4.9949s4.1833 3.7457 2.831 5.124c-1.3523 1.3783-2.5171-.32489-2.5171-.32489.02922.97271.29672 1.9878.75557 2.5031z"/>
+      </g>
+      <g display="none" fill="#f00" data-field="Herz">
+        <path d="m9.5844 10.175c-1.0085-1.5452 1.6938-3.1824 2.8932-1.1787 1.4603-2.0211 3.7719.040569 2.7646 1.3501l-3.0003 3.9004z" display="inline"/>
+        <path d="m83.829 10.175c-1.0085-1.5452 1.6938-3.1824 2.8932-1.1787 1.4603-2.0211 3.7719.04057 2.7646 1.3501l-3.0003 3.9004z" display="inline"/>
+      </g>
+      <g display="none" data-field="Kreuz">
+        <path d="m12.012 12.067c-.01348.94962-.2513 1.5222-.93515 2.2792l2.4756-.0098c-.43911-.48696-.79265-1.2783-.83511-2.2396.39152.59592 2.53 1.2003 2.7535-.50973.22344-1.71-1.6741-1.7206-2.2337-1.3988.36371-.26945 1.0266-2.2155-.84118-2.2199-1.8678-.00429-1.3652 1.8808-.9239 2.2241-.48071-.37556-2.2097-.377-2.1036 1.2248.10609 1.6018 2.0438 1.3571 2.6435.64972z" display="inline"/>
+        <path d="m86.257 12.067c-.01348.94962-.2513 1.5222-.93515 2.2792l2.4756-.0098c-.43911-.48696-.79265-1.2783-.83511-2.2396.39152.59592 2.53 1.2003 2.7535-.50973.22344-1.71-1.6741-1.7206-2.2337-1.3988.36371-.26945 1.0266-2.2155-.84118-2.2199-1.8678-.0043-1.3652 1.8808-.9239 2.2241-.48071-.37556-2.2097-.377-2.1036 1.2248.10609 1.6018 2.0438 1.3571 2.6435.64972z" display="inline"/>
+      </g>
+    </g>
+  </g>
+</svg>

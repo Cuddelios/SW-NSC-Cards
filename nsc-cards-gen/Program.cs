@@ -66,6 +66,7 @@ internal class Program
                         FieldConfiguration.Merge(defaults!.Fields, configuration.Fields), matchingSet.Fields);
                     selectedConfigurations[0].CountField = matchingSet.CountField;
                     selectedConfigurations[0].SingleCardPages = configuration.SingleCardPages;
+                    selectedConfigurations[0].PrintPortrait = configuration.PrintPortrait || matchingSet.PrintPortrait;
                     selectedConfigurations[0].UseInMeinspiel = configuration.UseInMeinspiel;
                     if (createMeinspielOutput && !string.IsNullOrWhiteSpace(matchingSet.Titlecard))
                         selectedConfigurations[0].Titlecard = Path.Combine("templates", matchingSet.Titlecard);

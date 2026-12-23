@@ -31,7 +31,8 @@ public sealed partial class SvgCardRenderer
                 if (!double.IsFinite(result) || result <= 0) throw new InvalidOperationException($"SVG: {name} muss positiv sein.");
                 return result;
             }
-            return (Length("width", 2), Length("height", 3));
+            double width = Length("width", 2), height = Length("height", 3);
+            return rotateToPortrait ? (height, width) : (width, height);
         }
     }
 

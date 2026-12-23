@@ -100,6 +100,8 @@ Beim Start stehen zwei Druckarten zur Auswahl:
 
 Mit `useInMeinspiel: false` kann jede Konfiguration (auch eine Leerkarten-Konfiguration) vom MeinSpiel-Export ausgeschlossen werden. Standardmäßig gilt `true`. Die Konfiguration bleibt für den DIN-A4-Druck verfügbar.
 
+Mit `printPortrait: true` werden querformatige SVG-Vorlagen für den Druck um 90° im Uhrzeigersinn gedreht. Vorder- und Rückseiten werden anhand ihrer jeweiligen Ausrichtung behandelt. Die Main Quest Cards verwenden diese Einstellung, damit sie gemeinsam mit den Quest Cards und den anderen Karten im Format 65 × 97 mm gedruckt werden können.
+
 Die Sonderkonfiguration **Aktionskarten (Leerkarten)** verwendet `templates/action_template.svg`.
 `fillerGroups` legt die Reihenfolge der SVG-Gruppen anhand ihrer `data-field`-Attribute fest. Gruppen ohne `data-field` werden über ihre `id` gefunden. Je zwei aufeinanderfolgende Gruppen
 bilden Vorder- und Rückseite. Nach dem letzten Paar beginnt die Folge erneut. Die Aktionskarten

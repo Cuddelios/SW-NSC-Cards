@@ -32,6 +32,17 @@ static class BatchChecks
             var withoutTitles = CardBatch.Prepare(config, false, true, includeTitlecards: false);
             Check(withoutTitles.MeinspielCards.Select(r => r["name"]).SequenceEqual(new[] { "A", "A", "B" }), "Optional title cards excluded from order");
             SKColor Color(byte[] png) { using var bitmap = SKBitmap.Decode(png); return bitmap.GetPixel(5, 5); }
+            string landscape = Temp("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"10\"><rect width=\"10\" height=\"10\" fill=\"red\"/><rect x=\"10\" width=\"10\" height=\"10\" fill=\"blue\"/></svg>");
+            string portrait = Temp("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"10\" height=\"20\"><rect width=\"10\" height=\"10\" fill=\"lime\"/><rect y=\"10\" width=\"10\" height=\"10\" fill=\"blue\"/></svg>");
+            var portraitBatch = CardBatch.Prepare(new CardConfiguration
+            {
+                Data = config.CardSets[0].Data, Template = landscape, Backcard = portrait, PrintPortrait = true
+            }, false, true);
+            Check(portraitBatch.CardSizePt == (7.5, 15), "Landscape front and portrait back share portrait print dimensions");
+            using (var front = SKBitmap.Decode(portraitBatch.RenderFront(portraitBatch.Cards[0], 10, 20)))
+            using (var back = SKBitmap.Decode(portraitBatch.RenderBack(portraitBatch.Cards[0], 10, 20)))
+                Check(front.GetPixel(5, 5) == SKColors.Red && front.GetPixel(5, 15) == SKColors.Blue
+                    && back.GetPixel(5, 5) == SKColors.Lime && back.GetPixel(5, 15) == SKColors.Blue, "Rotate landscape sides clockwise and preserve portrait sides");
             Check(Color(batch.RenderFront(batch.MeinspielCards[0], 10, 10)) == SKColors.Lime, "Title renderer");
             Check(Color(batch.RenderFront(batch.Cards[0], 10, 10)) == SKColors.Red, "First front");
             Check(Color(batch.RenderBack(batch.Cards[0], 10, 10)) == SKColors.Blue, "First back");
